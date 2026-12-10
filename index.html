@@ -4,11 +4,12 @@
 :root{color-scheme:light;--ink:#252b32;--muted:#67717c;--line:#dce1e6;--accent:#245c8c;--paper:#fff;--bg:#f4f6f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif}header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:17px}header small{color:var(--muted)}.spacer{flex:1}button,.file-label{font:inherit;border:1px solid var(--line);background:white;padding:6px 12px;border-radius:6px;cursor:pointer;color:var(--ink);display:inline-block}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),.file-label:hover{filter:brightness(.96)}main{display:grid;grid-template-columns:210px minmax(0,1fr) 340px;gap:16px;max-width:1500px;margin:auto;padding:20px}.panel,article{background:white;border:1px solid var(--line);border-radius:8px}.panel{padding:16px;align-self:start;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}nav a{display:block;color:var(--accent);text-decoration:none;padding:6px 0}article{padding:48px clamp(24px,5vw,72px);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;line-height:2.05;font-size:17px;min-height:80vh}article h1{font-size:29px;line-height:1.4;margin:0 0 28px}article h2{font-size:22px;margin:32px 0 12px;scroll-margin-top:100px}article p{margin:15px 0;white-space:pre-wrap}article .theorem{border:1px solid #a7b4bf;padding:18px;border-left:4px solid var(--accent)}article .formula{text-align:center;font-family:serif}mark{background:#fff0ad;color:inherit;border-bottom:2px solid #bb8d20;cursor:pointer}mark.active{background:#ffd27c}.block{scroll-margin-top:110px}aside h2{font-size:17px;margin:0 0 12px}small,.muted{color:var(--muted)}textarea{font:inherit;width:100%;min-height:100px;padding:8px;border:1px solid var(--line);border-radius:5px;resize:vertical}blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid #b6c4d1;background:#f5f7f9;white-space:pre-wrap;overflow-wrap:anywhere}.comment{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.comment p{white-space:pre-wrap;margin:8px 0}.comment button{font-size:13px;margin-right:6px}.comment.selected{background:#fff9e8}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#status{font-size:13px;color:var(--muted)}#selection-note{font-size:13px;color:var(--muted)}#floating{position:fixed;z-index:5;display:none;box-shadow:0 4px 20px #0002}input[type=file]{display:none}@media(max-width:1050px){main{grid-template-columns:minmax(0,1fr) 300px}nav.panel{grid-column:1/-1;position:static;display:flex;gap:16px;flex-wrap:wrap}}@media(max-width:730px){main{display:flex;flex-direction:column;padding:8px}.panel{position:static;max-height:none;width:100%}article{padding:25px 20px}header{position:static;padding:10px}#floating{display:none!important}}
 article .math-variable{font-family:"STIX Two Text","Cambria","Times New Roman",serif;font-style:italic;font-size:1.08em}article .formula{white-space:pre-wrap}article .theorem{line-height:2.05}
 article h3{font-size:19px;margin:30px 0 10px;scroll-margin-top:110px;line-height:1.5}nav .nav-subheading{padding-left:13px;font-size:13px;line-height:1.6}article .definition{border-left:3px solid #526d80;background:#f8fafb;padding:14px 17px}article .example{font-weight:500;border-left:2px solid #bac6cf;padding-left:12px}article .proof{margin:10px 0;text-indent:0}article .formula{font-size:1.12em;margin:10px 0}article .math-variable{font-size:1em}
-</style></head><body>
+article .math-expression{display:inline-block;white-space:nowrap;user-select:all;vertical-align:baseline;font-size:1em;max-width:100%}article .formula .math-expression{font-size:1.12em}article .katex{font-size:1.04em}article .math-expression mark{cursor:pointer}article mark.math-expression{padding:1px 2px}article .block{overflow-wrap:break-word}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script></head><body>
 <header><strong>高校数学からの ε-δ 入門</strong><small id="version"></small><span class="spacer"></span><button id="add" class="primary" disabled>選択箇所にコメント</button><button id="export">JSONを書き出す</button><label class="file-label">JSONを読み込む<input id="import" type="file" accept=".json,application/json"></label><span id="status" role="status"></span></header>
 <main><nav class="panel" id="nav" aria-label="目次"><strong>原稿目次</strong></nav><article id="article"></article><aside class="panel" id="review"><h2>訂正コメント <span id="count"></span></h2><p class="muted">本文の文字を選択し、コメントを追加してください。原稿自体は変更されません。</p><div id="editor" hidden><blockquote id="quote"></blockquote><label for="note">訂正指示</label><textarea id="note" placeholder="例：この表現はもっと高校数学の言葉に寄せてほしい。"></textarea><div class="toolbar"><button id="save" class="primary">保存</button><button id="cancel">取消</button></div></div><p id="selection-note"></p><div id="comments"></div></aside></main>
 <button id="floating" class="primary">＋ コメント</button>
-<script src="draft.js?v=0.4.0"></script>
+<script src="draft.js?v=0.5.0"></script>
 <script>
 'use strict';
 const D=window.DRAFT, $=id=>document.getElementById(id), key='highschoolanl.review.'+D.id+'.'+D.version;
@@ -19,19 +20,86 @@ function status(s){$('status').textContent=s}
 function persist(){try{localStorage.setItem(key,JSON.stringify(comments));status('端末内に保存済み')}catch{storageOK=false;status('端末への保存不可：JSONを書き出してください')}}
 function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
 function validAnchor(a){const b=blockMap.get(a.blockId);return b&&Number.isInteger(a.start)&&Number.isInteger(a.end)&&a.start>=0&&a.end>a.start&&a.end<=b.text.length&&b.text.slice(a.start,a.end)===a.quote}
+
+// The draft retains plain source text. A typeset expression is one selectable
+// source span, so HTML/MathML generated by KaTeX never changes review offsets.
+const mathRun=/[A-Za-z0-9αβγδεπ∞ₙₘₖ₀₁₂₃₄₅₆₇₈₉²³⁰¹⁴⁵⁶⁷⁸⁹ⁿ⁻̄√→≤≥≠=<>+−·*\/|()[\]{},.⋯… \t-]+/gu;
+function formulaRanges(b){
+ if(['title','heading','subheading'].includes(b.type))return [];
+ const out=[];
+ for(const m of b.text.matchAll(mathRun)){
+  let t=m[0],start=m.index;
+  const left=t.match(/^\s+/)?.[0].length||0;start+=left;t=t.slice(left).replace(/\s+$/,'');
+  if(!t||!/[\dA-Za-zαβγδεπ∞√]/u.test(t)||/^(?:i{1,2}\)|I{1,2}|[0-9]+(?:\.[0-9]+)?)$/.test(t)){
+   if(!t||!(/^[I]$/.test(t)&&b.mathRanges?.some(r=>r.start===start&&r.end===start+t.length)))continue;
+  }
+  // Roman Part numbers, list labels, and ordinary section references are prose.
+  if(/^(?:I|II)$/.test(t)&&/部/.test(b.text.slice(start+t.length,start+t.length+1)))continue;
+  if(/^(?:i|ii)\)$/.test(t))continue;
+  if(/^[0-9.]+$/.test(t))continue;
+  // Preserve punctuation around formulas.
+  while(/^[,.]/.test(t)){start++;t=t.slice(1)}
+  t=t.replace(/[,.]$/,'').replace(/\s+$/,'');
+  if(t)out.push({start,end:start+t.length,source:t});
+ }
+ return out;
+}
+const subMap={'ₙ':'n','ₘ':'m','ₖ':'k','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+const supMap={'ⁿ':'n','⁻':'-','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+function toTex(source,depth=0){
+ let s=source.trim();
+ if(depth>12)return s;
+ const atom=String.raw`(?:[A-Za-zαβγδεπ][ₙₘₖ₀₁₂₃₄₅₆₇₈₉]*\([^()]*\)|\([^()]*\)|\|[^|]+\||[A-Za-z0-9αβγδεπ]+(?:\.[0-9]+)?[ₙₘₖ₀₁₂₃₄₅₆₇₈₉²³⁰¹⁴⁵⁶⁷⁸⁹ⁿ⁻]*)`;
+ const pieces=[];
+ function hold(tex){const key='\uE000'+String.fromCharCode(0xE100+pieces.length)+'\uE001';pieces.push([key,tex]);return key}
+ s=s.replace(/lim\s*\(([^()]*)\)/g,(_,x)=>hold('\\lim_{'+toTex(x,depth+1)+'}'));
+ const fraction=new RegExp('('+atom+')\\s*/\\s*('+atom+')','gu');
+ s=s.replace(fraction,(_,a,b)=>hold('\\frac{'+toTex(a,depth+1)+'}{'+toTex(b.startsWith('(')&&b.endsWith(')')?b.slice(1,-1):b,depth+1)+'}'));
+ s=s.replace(/([A-Za-z])̄/g,(_,v)=>hold('\\overline{'+v+'}'));
+ s=s.replace(/√([0-9A-Za-z]+)/g,(_,v)=>hold('\\sqrt{'+v+'}'));
+ s=s.replace(/[ₙₘₖ₀₁₂₃₄₅₆₇₈₉]+/g,v=>'_{'+Array.from(v,c=>subMap[c]).join('')+'}');
+ s=s.replace(/[²³⁰¹⁴⁵⁶⁷⁸⁹ⁿ⁻]+/g,v=>'^{' + Array.from(v,c=>supMap[c]).join('')+'}');
+ // Original literal braces are mathematical delimiters, not TeX grouping.
+ // Protect the groups generated for superscripts and subscripts above.
+ s=s.replace(/([_^]\{[^{}]*\})|[{}]/g,(m,group)=>group||'\\'+m);
+ const sym={'α':'\\alpha ','β':'\\beta ','γ':'\\gamma ','δ':'\\delta ','ε':'\\varepsilon ','π':'\\pi ','∞':'\\infty ','→':'\\to ','≤':'\\le ','≥':'\\ge ','≠':'\\ne ','−':'-','·':'\\cdot ','⋯':'\\cdots ','…':'\\ldots '};
+ s=s.replace(/[αβγδεπ∞→≤≥≠−·⋯…]/g,c=>sym[c]).replace(/\b(sin|cos|tan|log|exp|min|max)\b/g,'\\$1 ');
+ for(const [key,tex] of pieces)s=s.replace(key,()=>tex);
+ return s;
+}
+function sourceSpan(b,s,e,math,hits){
+ const node=el(hits.length?'mark':'span',undefined,hits.length&&hits.some(a=>a.id===active)?'active':'');
+ node.dataset.sourceStart=String(s);node.dataset.sourceEnd=String(e);
+ if(hits.length)node.dataset.ids=hits.map(a=>a.id).join(',');
+ const src=b.text.slice(s,e);
+ if(math&&window.katex){
+  node.dataset.math='1';node.classList.add('math-expression');node.setAttribute('aria-label',src);
+  try{window.katex.render(toTex(src),node,{throwOnError:true,strict:'ignore',output:'htmlAndMathml',displayMode:false});}
+  catch{node.textContent=src;delete node.dataset.math;node.classList.remove('math-expression')}
+ }else node.textContent=src;
+ return node;
+}
+function sourceOffset(block,container,offset,isEnd){
+ if(container===block){const child=block.childNodes[offset];return child?Number(child.dataset?.sourceStart||0):blockMap.get(block.dataset.blockId).text.length}
+ const p=container.nodeType===1?container:container.parentElement;
+ const span=p?.closest('[data-source-start]');
+ if(!span||!block.contains(span))return isEnd?blockMap.get(block.dataset.blockId).text.length:0;
+ const start=Number(span.dataset.sourceStart),end=Number(span.dataset.sourceEnd);
+ if(span.dataset.math)return isEnd?end:start;
+ const pre=document.createRange();pre.selectNodeContents(span);pre.setEnd(container,offset);
+ return Math.max(start,Math.min(end,start+pre.toString().length));
+}
+
 function renderArticle(){
  const root=$('article');root.replaceChildren();$('nav').replaceChildren(el('strong','原稿目次'));
  for(const b of D.blocks){const node=el(b.type==='title'?'h1':b.type==='heading'?'h2':b.type==='subheading'?'h3':'p',undefined,'block '+(b.type||''));node.id='b-'+b.id;node.dataset.blockId=b.id;
  if(b.type==='heading'||b.type==='subheading'){const link=el('a',b.text,b.type==='subheading'?'nav-subheading':'');link.href='#'+node.id;$('nav').append(link)}
  const ranges=comments.filter(c=>c.anchors.some(a=>a.blockId===b.id&&validAnchor(a))).flatMap(c=>c.anchors.filter(a=>a.blockId===b.id&&validAnchor(a)).map(a=>({...a,id:c.id})));
- // Formatting ranges use the same UTF-16 offsets as annotations; rendered text is unchanged.
- const math=(b.mathRanges||[]).filter(a=>Number.isInteger(a.start)&&Number.isInteger(a.end)&&a.start>=0&&a.end>a.start&&a.end<=b.text.length);
- const edges=[...new Set([0,b.text.length,...ranges.flatMap(a=>[a.start,a.end]),...math.flatMap(a=>[a.start,a.end])])].sort((a,b)=>a-b);
+ const math=formulaRanges(b);
+ const edges=[...new Set([0,b.text.length,...ranges.flatMap(a=>[a.start,a.end]),...math.flatMap(a=>[a.start,a.end])])].filter(p=>!math.some(m=>m.start<p&&p<m.end)).sort((a,b)=>a-b);
  for(let i=0;i<edges.length-1;i++){
-   const s=edges[i],e=edges[i+1],hits=ranges.filter(a=>a.start<e&&a.end>s),t=b.text.slice(s,e);
-   const isMath=math.some(a=>a.start<=s&&a.end>=e);
-   const content=isMath?el('span',t,'math-variable'):document.createTextNode(t);
-   if(hits.length){const m=el('mark',undefined,hits.some(a=>a.id===active)?'active':'');m.dataset.ids=hits.map(a=>a.id).join(',');m.append(content);node.append(m)}else node.append(content)
+   const s=edges[i],e=edges[i+1],hits=ranges.filter(a=>a.start<e&&a.end>s);
+   node.append(sourceSpan(b,s,e,math.some(a=>a.start===s&&a.end===e),hits));
  }
  root.append(node)
  }
@@ -45,9 +113,9 @@ function renderComments(){
  }
 }
 function capture(){const sel=getSelection();if(!sel||sel.rangeCount===0||sel.isCollapsed)return null;const r=sel.getRangeAt(0),root=$('article');if(!root.contains(r.startContainer)||!root.contains(r.endContainer))return null;
- const anchors=[];for(const n of root.querySelectorAll('[data-block-id]')){if(!r.intersectsNode(n))continue;const b=blockMap.get(n.dataset.blockId), prefix=document.createRange();prefix.selectNodeContents(n);let s=0,e=b.text.length;
- if(n.contains(r.startContainer)){prefix.setEnd(r.startContainer,r.startOffset);s=prefix.toString().length}
- if(n.contains(r.endContainer)){prefix.selectNodeContents(n);prefix.setEnd(r.endContainer,r.endOffset);e=prefix.toString().length}
+ const anchors=[];for(const n of root.querySelectorAll('[data-block-id]')){if(!r.intersectsNode(n))continue;const b=blockMap.get(n.dataset.blockId);let s=0,e=b.text.length;
+ if(n.contains(r.startContainer))s=sourceOffset(n,r.startContainer,r.startOffset,false);
+ if(n.contains(r.endContainer))e=sourceOffset(n,r.endContainer,r.endOffset,true);
  if(e>s)anchors.push({blockId:b.id,start:s,end:e,quote:b.text.slice(s,e)})}
  return anchors.length?{anchors,rect:r.getBoundingClientRect()}:null
 }
