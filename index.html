@@ -9,7 +9,7 @@ article .math-expression{display:inline-block;white-space:nowrap;user-select:all
 <header><strong>高校数学からの ε-δ 入門</strong><small id="version"></small><span class="spacer"></span><button id="add" class="primary" disabled>選択箇所にコメント</button><button id="export">JSONを書き出す</button><label class="file-label">JSONを読み込む<input id="import" type="file" accept=".json,application/json"></label><span id="status" role="status"></span></header>
 <main><nav class="panel" id="nav" aria-label="目次"><strong>原稿目次</strong></nav><article id="article"></article><aside class="panel" id="review"><h2>訂正コメント <span id="count"></span></h2><p class="muted">本文の文字を選択し、コメントを追加してください。原稿自体は変更されません。</p><div id="editor" hidden><blockquote id="quote"></blockquote><label for="note">訂正指示</label><textarea id="note" placeholder="例：この表現はもっと高校数学の言葉に寄せてほしい。"></textarea><div class="toolbar"><button id="save" class="primary">保存</button><button id="cancel">取消</button></div></div><p id="selection-note"></p><div id="comments"></div></aside></main>
 <button id="floating" class="primary">＋ コメント</button>
-<script src="draft.js?v=0.5.0"></script>
+<script src="draft.js?v=0.5.1"></script>
 <script>
 'use strict';
 const D=window.DRAFT, $=id=>document.getElementById(id), key='highschoolanl.review.'+D.id+'.'+D.version;
@@ -33,6 +33,8 @@ function formulaRanges(b){
   if(!t||!/[\dA-Za-zαβγδεπ∞√]/u.test(t)||/^(?:i{1,2}\)|I{1,2}|[0-9]+(?:\.[0-9]+)?)$/.test(t)){
    if(!t||!(/^[I]$/.test(t)&&b.mathRanges?.some(r=>r.start===start&&r.end===start+t.length)))continue;
   }
+  // Proper names are prose, not mathematical variables.
+  if(/^[A-Z][a-z]{2,}$/.test(t))continue;
   // Roman Part numbers, list labels, and ordinary section references are prose.
   if(/^(?:I|II)$/.test(t)&&/部/.test(b.text.slice(start+t.length,start+t.length+1)))continue;
   if(/^(?:i|ii)\)$/.test(t))continue;
