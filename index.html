@@ -2,11 +2,12 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高校数学からのε-δ入門｜原稿校正</title>
 <style>
 :root{color-scheme:light;--ink:#252b32;--muted:#67717c;--line:#dce1e6;--accent:#245c8c;--paper:#fff;--bg:#f4f6f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif}header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:17px}header small{color:var(--muted)}.spacer{flex:1}button,.file-label{font:inherit;border:1px solid var(--line);background:white;padding:6px 12px;border-radius:6px;cursor:pointer;color:var(--ink);display:inline-block}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),.file-label:hover{filter:brightness(.96)}main{display:grid;grid-template-columns:210px minmax(0,1fr) 340px;gap:16px;max-width:1500px;margin:auto;padding:20px}.panel,article{background:white;border:1px solid var(--line);border-radius:8px}.panel{padding:16px;align-self:start;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}nav a{display:block;color:var(--accent);text-decoration:none;padding:6px 0}article{padding:48px clamp(24px,5vw,72px);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;line-height:2.05;font-size:17px;min-height:80vh}article h1{font-size:29px;line-height:1.4;margin:0 0 28px}article h2{font-size:22px;margin:32px 0 12px;scroll-margin-top:100px}article p{margin:15px 0;white-space:pre-wrap}article .theorem{border:1px solid #a7b4bf;padding:18px;border-left:4px solid var(--accent)}article .formula{text-align:center;font-family:serif}mark{background:#fff0ad;color:inherit;border-bottom:2px solid #bb8d20;cursor:pointer}mark.active{background:#ffd27c}.block{scroll-margin-top:110px}aside h2{font-size:17px;margin:0 0 12px}small,.muted{color:var(--muted)}textarea{font:inherit;width:100%;min-height:100px;padding:8px;border:1px solid var(--line);border-radius:5px;resize:vertical}blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid #b6c4d1;background:#f5f7f9;white-space:pre-wrap;overflow-wrap:anywhere}.comment{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.comment p{white-space:pre-wrap;margin:8px 0}.comment button{font-size:13px;margin-right:6px}.comment.selected{background:#fff9e8}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#status{font-size:13px;color:var(--muted)}#selection-note{font-size:13px;color:var(--muted)}#floating{position:fixed;z-index:5;display:none;box-shadow:0 4px 20px #0002}input[type=file]{display:none}@media(max-width:1050px){main{grid-template-columns:minmax(0,1fr) 300px}nav.panel{grid-column:1/-1;position:static;display:flex;gap:16px;flex-wrap:wrap}}@media(max-width:730px){main{display:flex;flex-direction:column;padding:8px}.panel{position:static;max-height:none;width:100%}article{padding:25px 20px}header{position:static;padding:10px}#floating{display:none!important}}
+article .math-variable{font-family:"STIX Two Text","Cambria","Times New Roman",serif;font-style:italic;font-size:1.08em}article .formula{white-space:pre-wrap}article .theorem{line-height:2.05}
 </style></head><body>
 <header><strong>高校数学からの ε-δ 入門</strong><small id="version"></small><span class="spacer"></span><button id="add" class="primary" disabled>選択箇所にコメント</button><button id="export">JSONを書き出す</button><label class="file-label">JSONを読み込む<input id="import" type="file" accept=".json,application/json"></label><span id="status" role="status"></span></header>
 <main><nav class="panel" id="nav" aria-label="目次"><strong>原稿目次</strong></nav><article id="article"></article><aside class="panel" id="review"><h2>訂正コメント <span id="count"></span></h2><p class="muted">本文の文字を選択し、コメントを追加してください。原稿自体は変更されません。</p><div id="editor" hidden><blockquote id="quote"></blockquote><label for="note">訂正指示</label><textarea id="note" placeholder="例：この表現はもっと高校数学の言葉に寄せてほしい。"></textarea><div class="toolbar"><button id="save" class="primary">保存</button><button id="cancel">取消</button></div></div><p id="selection-note"></p><div id="comments"></div></aside></main>
 <button id="floating" class="primary">＋ コメント</button>
-<script src="draft.js"></script>
+<script src="draft.js?v=0.2.0"></script>
 <script>
 'use strict';
 const D=window.DRAFT, $=id=>document.getElementById(id), key='highschoolanl.review.'+D.id+'.'+D.version;
@@ -22,8 +23,15 @@ function renderArticle(){
  for(const b of D.blocks){const node=el(b.type==='title'?'h1':b.type==='heading'?'h2':'p',undefined,'block '+(b.type||''));node.id='b-'+b.id;node.dataset.blockId=b.id;
  if(b.type==='heading'){const link=el('a',b.text);link.href='#'+node.id;$('nav').append(link)}
  const ranges=comments.filter(c=>c.anchors.some(a=>a.blockId===b.id&&validAnchor(a))).flatMap(c=>c.anchors.filter(a=>a.blockId===b.id&&validAnchor(a)).map(a=>({...a,id:c.id})));
- const edges=[...new Set([0,b.text.length,...ranges.flatMap(a=>[a.start,a.end])])].sort((a,b)=>a-b);
- for(let i=0;i<edges.length-1;i++){const s=edges[i],e=edges[i+1], hits=ranges.filter(a=>a.start<e&&a.end>s);const t=b.text.slice(s,e);if(hits.length){const m=el('mark',t,hits.some(a=>a.id===active)?'active':'');m.dataset.ids=hits.map(a=>a.id).join(',');node.append(m)}else node.append(document.createTextNode(t))}
+ // Formatting ranges use the same UTF-16 offsets as annotations; rendered text is unchanged.
+ const math=(b.mathRanges||[]).filter(a=>Number.isInteger(a.start)&&Number.isInteger(a.end)&&a.start>=0&&a.end>a.start&&a.end<=b.text.length);
+ const edges=[...new Set([0,b.text.length,...ranges.flatMap(a=>[a.start,a.end]),...math.flatMap(a=>[a.start,a.end])])].sort((a,b)=>a-b);
+ for(let i=0;i<edges.length-1;i++){
+   const s=edges[i],e=edges[i+1],hits=ranges.filter(a=>a.start<e&&a.end>s),t=b.text.slice(s,e);
+   const isMath=math.some(a=>a.start<=s&&a.end>=e);
+   const content=isMath?el('span',t,'math-variable'):document.createTextNode(t);
+   if(hits.length){const m=el('mark',undefined,hits.some(a=>a.id===active)?'active':'');m.dataset.ids=hits.map(a=>a.id).join(',');m.append(content);node.append(m)}else node.append(content)
+ }
  root.append(node)
  }
 }
