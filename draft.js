@@ -1,6 +1,6 @@
 window.DRAFT = {
   "id": "epsilon-delta-intro",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "title": "高校数学からのε-δ入門",
   "blocks": [
     {
@@ -374,11 +374,15 @@ window.DRAFT = {
     },
     {
       "id": "mono-bounded-def",
-      "text": "この命題の条件 ii) が成り立つとき，数列 {aₙ} は上に有界であるという．",
+      "text": "実数からなる数列 {aₙ} に対し，この命題の条件 ii) が成り立つとき，{aₙ} は上に有界であるという．",
       "mathRanges": [
         {
-          "start": 24,
-          "end": 26
+          "start": 10,
+          "end": 12
+        },
+        {
+          "start": 39,
+          "end": 41
         }
       ]
     },
@@ -393,20 +397,27 @@ window.DRAFT = {
     {
       "id": "mono-example",
       "text": "例えば，√2 の小数表示を順に切り捨てて得られる有理数列 1，1.4，1.41，1.414，… は，上に有界な単調増加列である．この数列は実数の範囲では √2 に収束するが，√2 は無理数であるから，有理数の範囲では収束しない．"
-    },
-    {
-      "id": "part2",
-      "type": "heading",
-      "text": "第II部　ε-δ論法による理論の再構築"
-    },
-    {
-      "id": "part2-real-heading",
-      "type": "heading",
-      "text": "実数の基本性質と単調収束公理"
-    },
-    {
-      "id": "mono-adopt",
-      "text": "本書では，単調収束定理を実数の基本的な性質として認め，これを単調収束公理とよぶことにする．"
     }
-  ]
+  ],
+  "deferred": {
+    "part2": {
+      "purpose": "第II部の厳密な理論再構築を執筆するときに復元する。第I部の校正画面には表示しない。",
+      "blocks": [
+        {
+          "id": "part2",
+          "type": "heading",
+          "text": "第II部　ε-δ論法による理論の再構築"
+        },
+        {
+          "id": "part2-real-heading",
+          "type": "heading",
+          "text": "実数の基本性質と単調収束公理"
+        },
+        {
+          "id": "mono-adopt",
+          "text": "本書では，単調収束定理を実数の基本的な性質として認め，これを単調収束公理とよぶことにする．"
+        }
+      ]
+    }
+  }
 };
