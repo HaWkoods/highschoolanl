@@ -1,6 +1,6 @@
 window.DRAFT = {
   "id": "epsilon-delta-intro",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "title": "高校数学からのε-δ入門",
   "blocks": [
     {
@@ -374,7 +374,7 @@ window.DRAFT = {
     },
     {
       "id": "mono-bounded-def",
-      "text": "実数からなる数列 {aₙ} に対し，この命題の条件 ii) が成り立つとき，{aₙ} は上に有界であるという．",
+      "text": "実数からなる数列 {aₙ} に対し，この命題の条件 ii) が成り立つとき，{aₙ} は上に有界であるという．\n逆に，ある実数 M が存在し，任意の自然数 n に対して aₙ ≥ M が成り立つとき，{aₙ} は下に有界であるという．{aₙ} が下に有界であり，かつ上に有界であるとき，{aₙ} は有界であるという．",
       "mathRanges": [
         {
           "start": 10,
@@ -383,6 +383,34 @@ window.DRAFT = {
         {
           "start": 39,
           "end": 41
+        },
+        {
+          "start": 64,
+          "end": 65
+        },
+        {
+          "start": 78,
+          "end": 79
+        },
+        {
+          "start": 85,
+          "end": 87
+        },
+        {
+          "start": 90,
+          "end": 91
+        },
+        {
+          "start": 101,
+          "end": 103
+        },
+        {
+          "start": 118,
+          "end": 120
+        },
+        {
+          "start": 144,
+          "end": 146
         }
       ]
     },
@@ -1076,123 +1104,131 @@ window.DRAFT = {
     {
       "id": "ch2-interval-bar",
       "type": "definition",
-      "text": "定義（区間の上付きのバー）\n実数 a，b に対し a < b とする．区間 I が (a,b)，(a,b]，[a,b)，[a,b] のいずれかであるとき，Ī = [a,b] と定める．また，無限区間については，I が (a,∞) または [a,∞) ならば Ī = [a,∞)，I が (−∞,b) または (−∞,b] ならば Ī = (−∞,b] とし，I = (−∞,∞) ならば Ī = I と定める．",
+      "text": "定義（区間の閉包）\n実数 a，b に対し a < b とする．区間 I が (a,b)，(a,b]，[a,b)，[a,b] のいずれかであるとき，Ī = [a,b] と定める．また，無限区間については，I が (a,∞) または [a,∞) ならば Ī = [a,∞)，I が (−∞,b) または (−∞,b] ならば Ī = (−∞,b] とし，I = (−∞,∞) ならば Ī = I と定める． Ī を I の閉包という．",
       "mathRanges": [
         {
-          "start": 17,
-          "end": 18
+          "start": 13,
+          "end": 14
         },
         {
-          "start": 19,
-          "end": 20
+          "start": 15,
+          "end": 16
+        },
+        {
+          "start": 21,
+          "end": 22
         },
         {
           "start": 25,
           "end": 26
         },
         {
-          "start": 29,
-          "end": 30
+          "start": 34,
+          "end": 35
         },
         {
-          "start": 38,
-          "end": 39
+          "start": 39,
+          "end": 40
         },
         {
-          "start": 43,
-          "end": 44
+          "start": 41,
+          "end": 42
         },
         {
           "start": 45,
           "end": 46
         },
         {
-          "start": 49,
-          "end": 50
+          "start": 47,
+          "end": 48
         },
         {
           "start": 51,
           "end": 52
         },
         {
-          "start": 55,
-          "end": 56
+          "start": 53,
+          "end": 54
         },
         {
           "start": 57,
           "end": 58
         },
         {
-          "start": 61,
-          "end": 62
+          "start": 59,
+          "end": 60
         },
         {
-          "start": 63,
-          "end": 64
+          "start": 73,
+          "end": 75
         },
         {
-          "start": 77,
-          "end": 79
+          "start": 79,
+          "end": 80
         },
         {
-          "start": 83,
-          "end": 84
+          "start": 81,
+          "end": 82
         },
         {
-          "start": 85,
-          "end": 86
+          "start": 102,
+          "end": 103
         },
         {
-          "start": 106,
-          "end": 107
+          "start": 107,
+          "end": 108
         },
         {
-          "start": 111,
-          "end": 112
+          "start": 117,
+          "end": 118
         },
         {
-          "start": 121,
-          "end": 122
+          "start": 126,
+          "end": 128
         },
         {
-          "start": 130,
-          "end": 132
+          "start": 132,
+          "end": 133
         },
         {
-          "start": 136,
-          "end": 137
+          "start": 137,
+          "end": 138
         },
         {
-          "start": 141,
-          "end": 142
+          "start": 145,
+          "end": 146
         },
         {
-          "start": 149,
-          "end": 150
+          "start": 156,
+          "end": 157
         },
         {
-          "start": 160,
-          "end": 161
+          "start": 163,
+          "end": 165
         },
         {
-          "start": 167,
-          "end": 169
+          "start": 172,
+          "end": 173
         },
         {
-          "start": 176,
-          "end": 177
+          "start": 178,
+          "end": 179
         },
         {
-          "start": 182,
-          "end": 183
+          "start": 193,
+          "end": 195
         },
         {
-          "start": 197,
+          "start": 198,
           "end": 199
         },
         {
-          "start": 202,
-          "end": 203
+          "start": 206,
+          "end": 208
+        },
+        {
+          "start": 211,
+          "end": 212
         }
       ]
     },
@@ -3027,6 +3063,6 @@ window.DRAFT = {
   },
   "editorialNotes": {
     "exercisePolicy": "原則として演習問題は設けず、必要な内容は例・例題として本文に組み込む。",
-    "chapter2": "Gauss記号の存在と一意性、数列・関数の極限の基本性質は第I部で既知とし、第II部で証明する。区間の上付きバーは有界区間の端点を含める記法を無限区間にも拡張。"
+    "chapter2": "Gauss記号の存在と一意性、数列・関数の極限の基本性質は第I部で既知とし、第II部で証明する。区間の閉包は有界区間の端点を含める記法を無限区間にも拡張。"
   }
 };
