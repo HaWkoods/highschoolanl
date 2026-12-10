@@ -1,6 +1,6 @@
 window.DRAFT = {
   "id": "epsilon-delta-intro",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "title": "高校数学からのε-δ入門",
   "blocks": [
     {
@@ -113,7 +113,7 @@ window.DRAFT = {
     },
     {
       "id": "real-mul",
-      "text": "（2）乗法に関する性質\n　ab = ba\n　(ab)c = a(bc)\n　a · 1 = a\n　a ≠ 0 ならば a · (1/a) = 1\n0 ≠ 1 である．",
+      "text": "（2）乗法に関する性質\n　ab = ba\n　(ab)c = a(bc)\n　a · 1 = a\n　a ≠ 0 ならば a · (1/a) = 1",
       "mathRanges": [
         {
           "start": 13,
@@ -374,7 +374,7 @@ window.DRAFT = {
     },
     {
       "id": "mono-bounded-def",
-      "text": "実数からなる数列 {aₙ} に対し，この命題の条件 ii) が成り立つとき，{aₙ} は上に有界であるという．\n逆に，ある実数 M が存在し，任意の自然数 n に対して aₙ ≥ M が成り立つとき，{aₙ} は下に有界であるという．{aₙ} が下に有界であり，かつ上に有界であるとき，{aₙ} は有界であるという．",
+      "text": "実数からなる数列 {aₙ} に対し，この命題の条件 ii) が成り立つとき，{aₙ} は上に有界であるという．逆に，ある実数 M が存在し，任意の自然数 n に対して aₙ ≥ M が成り立つとき，{aₙ} は下に有界であるという．{aₙ} が下に有界であり，かつ上に有界であるとき，{aₙ} は有界であるという．",
       "mathRanges": [
         {
           "start": 10,
@@ -385,32 +385,32 @@ window.DRAFT = {
           "end": 41
         },
         {
-          "start": 64,
-          "end": 65
+          "start": 63,
+          "end": 64
         },
         {
-          "start": 78,
-          "end": 79
+          "start": 77,
+          "end": 78
         },
         {
-          "start": 85,
-          "end": 87
+          "start": 84,
+          "end": 86
         },
         {
-          "start": 90,
-          "end": 91
+          "start": 89,
+          "end": 90
         },
         {
-          "start": 101,
-          "end": 103
+          "start": 100,
+          "end": 102
         },
         {
-          "start": 118,
-          "end": 120
+          "start": 117,
+          "end": 119
         },
         {
-          "start": 144,
-          "end": 146
+          "start": 143,
+          "end": 145
         }
       ]
     },
@@ -3038,6 +3038,1142 @@ window.DRAFT = {
       "id": "ch2-outro",
       "type": "paragraph",
       "text": "本章では，極限の定義を用いることで，数列と関数の極限を結び付けることができた．次章では数列の収束そのものに着目し，極限値をあらかじめ知らずとも収束することを示せるか，という問題を考える．これは，後に無限級数の和の存在を論じるための基礎となる．"
+    },
+    {
+      "id": "ch3",
+      "type": "heading",
+      "text": "第3章　数列の収束"
+    },
+    {
+      "id": "ch3-intro",
+      "type": "paragraph",
+      "text": "第2章で与えた数列の収束の定義に従って数列が収束することを示すには，一見するとその極限値をあらかじめ知っている必要がある．しかし，例えば単調収束定理を用いれば，極限値が何であるかを知らずとも，数列が収束することを示すことができる．本章では単調性を仮定することなく数列の収束を判定するための必要十分条件を導く．"
+    },
+    {
+      "id": "ch3-sec1",
+      "type": "subheading",
+      "text": "3.1　部分列"
+    },
+    {
+      "id": "ch3-sub-intro",
+      "type": "paragraph",
+      "text": "数列全体の性質を調べるために，その数列から項の順序を変えずに無限個の項を抜き出して得られる数列を考える．"
+    },
+    {
+      "id": "ch3-sub-def",
+      "type": "definition",
+      "text": "定義（部分列）\n実数からなる数列 \\{a_n\\} と，狭義単調増加な自然数列 \\{n_k\\} をとる．すなわち，\n　n_1<n_2<n_3<\\cdots\nとする．このとき，数列 \\{a_{n_k}\\} を \\{a_n\\} の部分列という．",
+      "mathExpressions": [
+        {
+          "start": 17,
+          "end": 24,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 39,
+          "end": 46,
+          "tex": "\\{n_k\\}"
+        },
+        {
+          "start": 58,
+          "end": 76,
+          "tex": "n_1<n_2<n_3<\\cdots"
+        },
+        {
+          "start": 89,
+          "end": 100,
+          "tex": "\\{a_{n_k}\\}"
+        },
+        {
+          "start": 103,
+          "end": 110,
+          "tex": "\\{a_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-sub-example",
+      "type": "example",
+      "text": "例 3.1\n数列 \\{(-1)^n\\} において n_k=2k とおけば，部分列 \\{(-1)^{2k}\\} はすべての項が 1 である数列となる．一方，n_k=2k-1 とおけば，すべての項が -1 である部分列が得られる．",
+      "mathExpressions": [
+        {
+          "start": 9,
+          "end": 19,
+          "tex": "\\{(-1)^n\\}"
+        },
+        {
+          "start": 25,
+          "end": 31,
+          "tex": "n_k=2k"
+        },
+        {
+          "start": 41,
+          "end": 54,
+          "tex": "\\{(-1)^{2k}\\}"
+        },
+        {
+          "start": 63,
+          "end": 64,
+          "tex": "1"
+        },
+        {
+          "start": 77,
+          "end": 85,
+          "tex": "n_k=2k-1"
+        },
+        {
+          "start": 98,
+          "end": 100,
+          "tex": "-1"
+        }
+      ]
+    },
+    {
+      "id": "ch3-sub-limit",
+      "type": "theorem",
+      "text": "命題 3.1\n数列 \\{a_n\\} が \\alpha に収束するならば，その任意の部分列も \\alpha に収束する．",
+      "mathExpressions": [
+        {
+          "start": 10,
+          "end": 17,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 20,
+          "end": 26,
+          "tex": "\\alpha"
+        },
+        {
+          "start": 46,
+          "end": 52,
+          "tex": "\\alpha"
+        }
+      ]
+    },
+    {
+      "id": "ch3-sub-limit-proof",
+      "type": "proof",
+      "text": "証明　部分列 \\{a_{n_k}\\} を任意にとる．\\{n_k\\} は狭義単調増加な自然数列であるから，n_1\\geq1 および n_{k+1}\\geq n_k+1 により，すべての自然数 k に対して n_k\\geq k が成り立つ．\n任意の正の実数 \\varepsilon に対し，\\{a_n\\} が \\alpha に収束することから，n\\geq N なるすべての自然数 n に対して |a_n-\\alpha|<\\varepsilon が成り立つような自然数 N をとることができる．k\\geq N ならば n_k\\geq k\\geq N であるから，\n　|a_{n_k}-\\alpha|<\\varepsilon\nが成り立つ．したがって，\\{a_{n_k}\\} は \\alpha に収束する．",
+      "mathExpressions": [
+        {
+          "start": 7,
+          "end": 18,
+          "tex": "\\{a_{n_k}\\}"
+        },
+        {
+          "start": 26,
+          "end": 33,
+          "tex": "\\{n_k\\}"
+        },
+        {
+          "start": 52,
+          "end": 60,
+          "tex": "n_1\\geq1"
+        },
+        {
+          "start": 65,
+          "end": 82,
+          "tex": "n_{k+1}\\geq n_k+1"
+        },
+        {
+          "start": 95,
+          "end": 96,
+          "tex": "k"
+        },
+        {
+          "start": 102,
+          "end": 111,
+          "tex": "n_k\\geq k"
+        },
+        {
+          "start": 127,
+          "end": 138,
+          "tex": "\\varepsilon"
+        },
+        {
+          "start": 143,
+          "end": 150,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 153,
+          "end": 159,
+          "tex": "\\alpha"
+        },
+        {
+          "start": 170,
+          "end": 177,
+          "tex": "n\\geq N"
+        },
+        {
+          "start": 188,
+          "end": 189,
+          "tex": "n"
+        },
+        {
+          "start": 195,
+          "end": 219,
+          "tex": "|a_n-\\alpha|<\\varepsilon"
+        },
+        {
+          "start": 232,
+          "end": 233,
+          "tex": "N"
+        },
+        {
+          "start": 244,
+          "end": 251,
+          "tex": "k\\geq N"
+        },
+        {
+          "start": 256,
+          "end": 271,
+          "tex": "n_k\\geq k\\geq N"
+        },
+        {
+          "start": 280,
+          "end": 308,
+          "tex": "|a_{n_k}-\\alpha|<\\varepsilon"
+        },
+        {
+          "start": 321,
+          "end": 332,
+          "tex": "\\{a_{n_k}\\}"
+        },
+        {
+          "start": 335,
+          "end": 341,
+          "tex": "\\alpha"
+        }
+      ]
+    },
+    {
+      "id": "ch3-sub-example-result",
+      "type": "paragraph",
+      "text": "例 3.1 の数列には異なる実数に収束する二つの部分列が存在する．命題 3.1 と極限値の一意性により，もとの数列は収束しない．このように，部分列を調べることによっても数列の非収束を示すことができる．"
+    },
+    {
+      "id": "ch3-sec2",
+      "type": "subheading",
+      "text": "3.2　有界数列と収束する部分列"
+    },
+    {
+      "id": "ch3-monotone-dec",
+      "type": "paragraph",
+      "text": "第1章では，上に有界な単調増加数列は収束するという単調収束定理を述べた．また，n\\leq m ならば a_n\\geq a_m が成り立つ数列 \\{a_n\\} を単調減少数列という．下に有界な単調減少数列 \\{a_n\\} に対しては，数列 \\{-a_n\\} が上に有界な単調増加数列であるから，単調収束定理と極限の演算により \\{a_n\\} も収束する．",
+      "mathExpressions": [
+        {
+          "start": 39,
+          "end": 46,
+          "tex": "n\\leq m"
+        },
+        {
+          "start": 51,
+          "end": 62,
+          "tex": "a_n\\geq a_m"
+        },
+        {
+          "start": 71,
+          "end": 78,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 102,
+          "end": 109,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 119,
+          "end": 127,
+          "tex": "\\{-a_n\\}"
+        },
+        {
+          "start": 162,
+          "end": 169,
+          "tex": "\\{a_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-monotone-sub",
+      "type": "theorem",
+      "text": "命題 3.2\n任意の実数からなる数列は，単調増加または単調減少な部分列をもつ．"
+    },
+    {
+      "id": "ch3-monotone-sub-proof1",
+      "type": "proof",
+      "text": "証明　数列 \\{a_n\\} をとる．ある自然数 n に対し，\n　m>n\\ \\text{なるすべての自然数 }m\\text{ に対して }a_n\\geq a_m\nが成り立つか否かに着目する．\nこの条件を満たす自然数が無限に存在する場合には，それらのうち小さいものから順に n_1,n_2,\\ldots ととる．このとき，n_k<n_{k+1} であり，n_k が上の条件を満たすことから a_{n_k}\\geq a_{n_{k+1}} となる．したがって \\{a_{n_k}\\} は単調減少な部分列である．",
+      "mathExpressions": [
+        {
+          "start": 6,
+          "end": 13,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 24,
+          "end": 25,
+          "tex": "n"
+        },
+        {
+          "start": 32,
+          "end": 79,
+          "tex": "m>n\\ \\text{なるすべての自然数 }m\\text{ に対して }a_n\\geq a_m"
+        },
+        {
+          "start": 135,
+          "end": 149,
+          "tex": "n_1,n_2,\\ldots"
+        },
+        {
+          "start": 159,
+          "end": 170,
+          "tex": "n_k<n_{k+1}"
+        },
+        {
+          "start": 175,
+          "end": 178,
+          "tex": "n_k"
+        },
+        {
+          "start": 193,
+          "end": 216,
+          "tex": "a_{n_k}\\geq a_{n_{k+1}}"
+        },
+        {
+          "start": 227,
+          "end": 238,
+          "tex": "\\{a_{n_k}\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-monotone-sub-proof2",
+      "type": "proof",
+      "text": "一方，この条件を満たす自然数が有限個しか存在しない場合には，それらのいずれよりも大きい自然数 n_1 をとる（そのような自然数が一つもない場合には n_1=1 とする）．n_1 は上の条件を満たさないので，n_2>n_1 かつ a_{n_2}>a_{n_1} となる自然数 n_2 が存在する．n_2 も上の条件を満たさないから，同様に n_3>n_2 かつ a_{n_3}>a_{n_2} となる自然数 n_3 が存在する．\n以下，同様にして自然数を順次とれば，単調増加な部分列 \\{a_{n_k}\\} が得られる．",
+      "mathExpressions": [
+        {
+          "start": 47,
+          "end": 50,
+          "tex": "n_1"
+        },
+        {
+          "start": 74,
+          "end": 79,
+          "tex": "n_1=1"
+        },
+        {
+          "start": 85,
+          "end": 88,
+          "tex": "n_1"
+        },
+        {
+          "start": 103,
+          "end": 110,
+          "tex": "n_2>n_1"
+        },
+        {
+          "start": 114,
+          "end": 129,
+          "tex": "a_{n_2}>a_{n_1}"
+        },
+        {
+          "start": 137,
+          "end": 140,
+          "tex": "n_2"
+        },
+        {
+          "start": 147,
+          "end": 150,
+          "tex": "n_2"
+        },
+        {
+          "start": 169,
+          "end": 176,
+          "tex": "n_3>n_2"
+        },
+        {
+          "start": 180,
+          "end": 195,
+          "tex": "a_{n_3}>a_{n_2}"
+        },
+        {
+          "start": 203,
+          "end": 206,
+          "tex": "n_3"
+        },
+        {
+          "start": 241,
+          "end": 252,
+          "tex": "\\{a_{n_k}\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-bw",
+      "type": "theorem",
+      "text": "定理 3.1（Bolzano–Weierstrassの定理）\n実数からなる有界な数列は，収束する部分列をもつ．"
+    },
+    {
+      "id": "ch3-bw-proof",
+      "type": "proof",
+      "text": "証明　有界な数列 \\{a_n\\} に対し，命題 3.2 によって単調増加または単調減少な部分列をとる．この部分列はもとの数列が有界であることから有界である．したがって，単調収束定理および本節の冒頭で述べた単調減少数列に関する結果により，この部分列は収束する．",
+      "mathExpressions": [
+        {
+          "start": 9,
+          "end": 16,
+          "tex": "\\{a_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-bw-remark",
+      "type": "paragraph",
+      "text": "この定理は，もとの数列が収束することを主張するものではない．例えば，例 3.1 の数列は有界であり，収束する部分列をもつが，もとの数列は収束しない．しかし，数列の項がある閉区間内に収まっているならば，その中から収束する部分列を必ず取り出すことができる．この性質は，後に閉区間上の関数の性質を調べる際にも利用する．"
+    },
+    {
+      "id": "ch3-sec3",
+      "type": "subheading",
+      "text": "3.3　Cauchyの収束判定法"
+    },
+    {
+      "id": "ch3-cauchy-motivation",
+      "type": "paragraph",
+      "text": "数列 \\{a_n\\} が \\alpha に収束するならば，十分大きな添字をもつ二つの項 a_n,a_m は，いずれも \\alpha に近い．このとき三角不等式\n　|a_n-a_m|\\leq|a_n-\\alpha|+|a_m-\\alpha|\nにより，a_n と a_m との差も小さくなる．この性質は極限値 \\alpha に言及することなく記述することができる．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 10,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 13,
+          "end": 19,
+          "tex": "\\alpha"
+        },
+        {
+          "start": 44,
+          "end": 51,
+          "tex": "a_n,a_m"
+        },
+        {
+          "start": 59,
+          "end": 65,
+          "tex": "\\alpha"
+        },
+        {
+          "start": 81,
+          "end": 119,
+          "tex": "|a_n-a_m|\\leq|a_n-\\alpha|+|a_m-\\alpha|"
+        },
+        {
+          "start": 124,
+          "end": 127,
+          "tex": "a_n"
+        },
+        {
+          "start": 130,
+          "end": 133,
+          "tex": "a_m"
+        },
+        {
+          "start": 153,
+          "end": 159,
+          "tex": "\\alpha"
+        }
+      ]
+    },
+    {
+      "id": "ch3-cauchy-def",
+      "type": "definition",
+      "text": "定義（Cauchy列）\n実数からなる数列 \\{a_n\\} に対し，任意の正の実数 \\varepsilon に対して，ある自然数 N が存在し，N 以上のすべての自然数 n,m に対して\n　|a_n-a_m|<\\varepsilon\nが成り立つとき，\\{a_n\\} を Cauchy 列という．",
+      "mathExpressions": [
+        {
+          "start": 21,
+          "end": 28,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 41,
+          "end": 52,
+          "tex": "\\varepsilon"
+        },
+        {
+          "start": 64,
+          "end": 65,
+          "tex": "N"
+        },
+        {
+          "start": 71,
+          "end": 72,
+          "tex": "N"
+        },
+        {
+          "start": 84,
+          "end": 87,
+          "tex": "n,m"
+        },
+        {
+          "start": 94,
+          "end": 115,
+          "tex": "|a_n-a_m|<\\varepsilon"
+        },
+        {
+          "start": 124,
+          "end": 131,
+          "tex": "\\{a_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-cauchy-remark",
+      "type": "paragraph",
+      "text": "この定義と数列の収束の定義との違いは，極限値と各項との差ではなく，二つの項の差を考えていることにある．また，隣り合う項の差が小さくなるだけでなく，N 以上の任意の二つの添字についてこの不等式が成り立つことを要求している．",
+      "mathExpressions": [
+        {
+          "start": 73,
+          "end": 74,
+          "tex": "N"
+        }
+      ]
+    },
+    {
+      "id": "ch3-cauchy-bounded",
+      "type": "theorem",
+      "text": "命題 3.3\nCauchy 列は有界である．"
+    },
+    {
+      "id": "ch3-cauchy-bounded-proof",
+      "type": "proof",
+      "text": "証明　Cauchy 列 \\{a_n\\} に対し，定義において \\varepsilon=1 とする．すると，ある自然数 N が存在し，n\\geq N なるすべての自然数 n に対して |a_n-a_N|<1 である．したがって，\n　|a_n|\\leq|a_n-a_N|+|a_N|<1+|a_N|\nとなる．M を |a_1|,\\ldots,|a_N|,1+|a_N| のうち最大のものとすれば，すべての自然数 n に対して |a_n|\\leq M が成り立つ．よって \\{a_n\\} は有界である．",
+      "mathExpressions": [
+        {
+          "start": 12,
+          "end": 19,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 31,
+          "end": 44,
+          "tex": "\\varepsilon=1"
+        },
+        {
+          "start": 59,
+          "end": 60,
+          "tex": "N"
+        },
+        {
+          "start": 66,
+          "end": 73,
+          "tex": "n\\geq N"
+        },
+        {
+          "start": 84,
+          "end": 85,
+          "tex": "n"
+        },
+        {
+          "start": 91,
+          "end": 102,
+          "tex": "|a_n-a_N|<1"
+        },
+        {
+          "start": 115,
+          "end": 147,
+          "tex": "|a_n|\\leq|a_n-a_N|+|a_N|<1+|a_N|"
+        },
+        {
+          "start": 152,
+          "end": 153,
+          "tex": "M"
+        },
+        {
+          "start": 156,
+          "end": 182,
+          "tex": "|a_1|,\\ldots,|a_N|,1+|a_N|"
+        },
+        {
+          "start": 204,
+          "end": 205,
+          "tex": "n"
+        },
+        {
+          "start": 211,
+          "end": 222,
+          "tex": "|a_n|\\leq M"
+        },
+        {
+          "start": 233,
+          "end": 240,
+          "tex": "\\{a_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-cauchy-thm",
+      "type": "theorem",
+      "text": "定理 3.2（Cauchyの収束判定法）\n実数からなる数列 \\{a_n\\} が収束するための必要十分条件は，\\{a_n\\} が Cauchy 列であることである．",
+      "mathExpressions": [
+        {
+          "start": 30,
+          "end": 37,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 54,
+          "end": 61,
+          "tex": "\\{a_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-cauchy-proof1",
+      "type": "proof",
+      "text": "証明　まず \\{a_n\\} が実数 \\alpha に収束するとする．任意の正の実数 \\varepsilon に対し，N 以上のすべての自然数 n に対して |a_n-\\alpha|<\\varepsilon/2 が成り立つような自然数 N をとる．N 以上の任意の自然数 n,m に対して，\n　|a_n-a_m|\\leq|a_n-\\alpha|+|a_m-\\alpha|<\\varepsilon\nが成り立つ．したがって \\{a_n\\} は Cauchy 列である．",
+      "mathExpressions": [
+        {
+          "start": 6,
+          "end": 13,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 18,
+          "end": 24,
+          "tex": "\\alpha"
+        },
+        {
+          "start": 42,
+          "end": 53,
+          "tex": "\\varepsilon"
+        },
+        {
+          "start": 58,
+          "end": 59,
+          "tex": "N"
+        },
+        {
+          "start": 71,
+          "end": 72,
+          "tex": "n"
+        },
+        {
+          "start": 78,
+          "end": 104,
+          "tex": "|a_n-\\alpha|<\\varepsilon/2"
+        },
+        {
+          "start": 117,
+          "end": 118,
+          "tex": "N"
+        },
+        {
+          "start": 123,
+          "end": 124,
+          "tex": "N"
+        },
+        {
+          "start": 135,
+          "end": 138,
+          "tex": "n,m"
+        },
+        {
+          "start": 146,
+          "end": 196,
+          "tex": "|a_n-a_m|\\leq|a_n-\\alpha|+|a_m-\\alpha|<\\varepsilon"
+        },
+        {
+          "start": 209,
+          "end": 216,
+          "tex": "\\{a_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-cauchy-proof2",
+      "type": "proof",
+      "text": "逆に，\\{a_n\\} が Cauchy 列であるとする．命題 3.3 によって \\{a_n\\} は有界であるから，定理 3.1 によって収束する部分列 \\{a_{n_k}\\} が存在する．その極限値を \\alpha とする．\n任意の正の実数 \\varepsilon に対し，N 以上のすべての自然数 n,m について |a_n-a_m|<\\varepsilon/2 が成り立つような自然数 N をとる．さらに，部分列の収束と n_k\\geq k によって，n_k\\geq N かつ |a_{n_k}-\\alpha|<\\varepsilon/2 となる自然数 k を一つとることができる．この k を固定すれば，n\\geq N なるすべての自然数 n に対して，\n　|a_n-\\alpha|\\leq|a_n-a_{n_k}|+|a_{n_k}-\\alpha|<\\varepsilon\nが成り立つ．したがって \\{a_n\\} は \\alpha に収束する．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 10,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 40,
+          "end": 47,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 76,
+          "end": 87,
+          "tex": "\\{a_{n_k}\\}"
+        },
+        {
+          "start": 101,
+          "end": 107,
+          "tex": "\\alpha"
+        },
+        {
+          "start": 121,
+          "end": 132,
+          "tex": "\\varepsilon"
+        },
+        {
+          "start": 137,
+          "end": 138,
+          "tex": "N"
+        },
+        {
+          "start": 150,
+          "end": 153,
+          "tex": "n,m"
+        },
+        {
+          "start": 159,
+          "end": 182,
+          "tex": "|a_n-a_m|<\\varepsilon/2"
+        },
+        {
+          "start": 195,
+          "end": 196,
+          "tex": "N"
+        },
+        {
+          "start": 213,
+          "end": 222,
+          "tex": "n_k\\geq k"
+        },
+        {
+          "start": 228,
+          "end": 237,
+          "tex": "n_k\\geq N"
+        },
+        {
+          "start": 241,
+          "end": 271,
+          "tex": "|a_{n_k}-\\alpha|<\\varepsilon/2"
+        },
+        {
+          "start": 279,
+          "end": 280,
+          "tex": "k"
+        },
+        {
+          "start": 296,
+          "end": 297,
+          "tex": "k"
+        },
+        {
+          "start": 305,
+          "end": 312,
+          "tex": "n\\geq N"
+        },
+        {
+          "start": 323,
+          "end": 324,
+          "tex": "n"
+        },
+        {
+          "start": 332,
+          "end": 390,
+          "tex": "|a_n-\\alpha|\\leq|a_n-a_{n_k}|+|a_{n_k}-\\alpha|<\\varepsilon"
+        },
+        {
+          "start": 403,
+          "end": 410,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 413,
+          "end": 419,
+          "tex": "\\alpha"
+        }
+      ]
+    },
+    {
+      "id": "ch3-cauchy-meaning",
+      "type": "paragraph",
+      "text": "この定理を用いることによって，数列の極限値が未知であっても，数列の収束を示すことが可能となる．なお，十分性の証明において用いた定理 3.1 は，第1章の単調収束定理から導かれたものである．従って，Cauchy 列が収束するという性質も，単調収束定理と同様に実数の重要な性質である．実際，第1章の \\sqrt{2} の有理数による近似列は Cauchy 列であるが，有理数の範囲内では収束しない．",
+      "mathExpressions": [
+        {
+          "start": 148,
+          "end": 156,
+          "tex": "\\sqrt{2}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-sec4",
+      "type": "subheading",
+      "text": "3.4　Cauchyの収束判定法の応用"
+    },
+    {
+      "id": "ch3-tail-intro",
+      "type": "paragraph",
+      "text": "Cauchy の収束判定法を利用するためには，添字の離れた二つの項の差を評価する必要がある．その際，次のように隣り合う項の差を足し合わせることが有効である．"
+    },
+    {
+      "id": "ch3-geometric-diff",
+      "type": "theorem",
+      "text": "命題 3.4\n実数からなる数列 \\{a_n\\} に対し，ある正の実数 C および 0<r<1 なる実数 r が存在し，すべての自然数 n に対して\n　|a_{n+1}-a_n|\\leq Cr^{n-1}\nが成り立つならば，\\{a_n\\} は収束する．",
+      "mathExpressions": [
+        {
+          "start": 16,
+          "end": 23,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 35,
+          "end": 36,
+          "tex": "C"
+        },
+        {
+          "start": 41,
+          "end": 46,
+          "tex": "0<r<1"
+        },
+        {
+          "start": 52,
+          "end": 53,
+          "tex": "r"
+        },
+        {
+          "start": 67,
+          "end": 68,
+          "tex": "n"
+        },
+        {
+          "start": 75,
+          "end": 101,
+          "tex": "|a_{n+1}-a_n|\\leq Cr^{n-1}"
+        },
+        {
+          "start": 111,
+          "end": 118,
+          "tex": "\\{a_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-geometric-diff-proof",
+      "type": "proof",
+      "text": "証明　m>n なる自然数 m,n に対して，三角不等式と仮定により，\n　\\displaystyle |a_m-a_n|\\leq\\sum_{j=n}^{m-1}|a_{j+1}-a_j|\n　\\displaystyle \\leq C\\sum_{j=n}^{m-1}r^{j-1}\n　\\displaystyle =\\frac{Cr^{n-1}(1-r^{m-n})}{1-r}\\leq\\frac{Cr^{n-1}}{1-r}\nである．0<r<1 であるから，最後の式は n\\to\\infty のとき 0 に収束する．任意の正の実数 \\varepsilon に対し，n\\geq N ならば Cr^{n-1}/(1-r)<\\varepsilon となるような自然数 N をとれば，m>n\\geq N のとき |a_m-a_n|<\\varepsilon が成り立つ．m=n の場合には差は 0 であり，n>m の場合には m,n を入れ替えればよい．従って \\{a_n\\} は Cauchy 列であり，定理 3.2 により収束する．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 6,
+          "tex": "m>n"
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "tex": "m,n"
+        },
+        {
+          "start": 36,
+          "end": 92,
+          "tex": "\\displaystyle |a_m-a_n|\\leq\\sum_{j=n}^{m-1}|a_{j+1}-a_j|"
+        },
+        {
+          "start": 94,
+          "end": 137,
+          "tex": "\\displaystyle \\leq C\\sum_{j=n}^{m-1}r^{j-1}"
+        },
+        {
+          "start": 139,
+          "end": 209,
+          "tex": "\\displaystyle =\\frac{Cr^{n-1}(1-r^{m-n})}{1-r}\\leq\\frac{Cr^{n-1}}{1-r}"
+        },
+        {
+          "start": 214,
+          "end": 219,
+          "tex": "0<r<1"
+        },
+        {
+          "start": 232,
+          "end": 242,
+          "tex": "n\\to\\infty"
+        },
+        {
+          "start": 247,
+          "end": 248,
+          "tex": "0"
+        },
+        {
+          "start": 263,
+          "end": 274,
+          "tex": "\\varepsilon"
+        },
+        {
+          "start": 279,
+          "end": 286,
+          "tex": "n\\geq N"
+        },
+        {
+          "start": 291,
+          "end": 317,
+          "tex": "Cr^{n-1}/(1-r)<\\varepsilon"
+        },
+        {
+          "start": 328,
+          "end": 329,
+          "tex": "N"
+        },
+        {
+          "start": 335,
+          "end": 344,
+          "tex": "m>n\\geq N"
+        },
+        {
+          "start": 349,
+          "end": 370,
+          "tex": "|a_m-a_n|<\\varepsilon"
+        },
+        {
+          "start": 377,
+          "end": 380,
+          "tex": "m=n"
+        },
+        {
+          "start": 389,
+          "end": 390,
+          "tex": "0"
+        },
+        {
+          "start": 395,
+          "end": 398,
+          "tex": "n>m"
+        },
+        {
+          "start": 405,
+          "end": 408,
+          "tex": "m,n"
+        },
+        {
+          "start": 423,
+          "end": 430,
+          "tex": "\\{a_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-geometric-diff-error",
+      "type": "paragraph",
+      "text": "また，この数列の極限値を \\alpha として，上の不等式において n を固定し m\\to\\infty とすれば，第2章の極限の基本性質（絶対値については \\bigl||a_m-a_n|-|\\alpha-a_n|\\bigr|\\leq|a_m-\\alpha| と，はさみうちの原理を用いる）により，\n　\\displaystyle |\\alpha-a_n|\\leq\\frac{Cr^{n-1}}{1-r}\nが得られる．従って，極限値を知らずとも，各項が極限値にどの程度近いかを評価することができる．",
+      "mathExpressions": [
+        {
+          "start": 13,
+          "end": 19,
+          "tex": "\\alpha"
+        },
+        {
+          "start": 34,
+          "end": 35,
+          "tex": "n"
+        },
+        {
+          "start": 41,
+          "end": 51,
+          "tex": "m\\to\\infty"
+        },
+        {
+          "start": 78,
+          "end": 128,
+          "tex": "\\bigl||a_m-a_n|-|\\alpha-a_n|\\bigr|\\leq|a_m-\\alpha|"
+        },
+        {
+          "start": 150,
+          "end": 200,
+          "tex": "\\displaystyle |\\alpha-a_n|\\leq\\frac{Cr^{n-1}}{1-r}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-recurrence-example",
+      "type": "example",
+      "text": "例 3.2\n漸化式\n　\\displaystyle a_1=1,\\qquad a_{n+1}=1+\\frac{1}{1+a_n}\nによって定められる数列 \\{a_n\\} の収束を示し，その極限値を求める．",
+      "mathExpressions": [
+        {
+          "start": 11,
+          "end": 63,
+          "tex": "\\displaystyle a_1=1,\\qquad a_{n+1}=1+\\frac{1}{1+a_n}"
+        },
+        {
+          "start": 76,
+          "end": 83,
+          "tex": "\\{a_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-recurrence-proof1",
+      "type": "proof",
+      "text": "まず，数学的帰納法により，すべての自然数 n に対して a_n\\geq1 が成り立つ．実際，a_1=1 であり，a_n\\geq1 ならば 1+a_n\\geq2 であるから a_{n+1}>1 である．特に，漸化式はすべての自然数について意味をもつ．\nまた，自然数 n\\geq2 に対して，\n　\\displaystyle |a_{n+1}-a_n|=\\left|\\frac{1}{1+a_n}-\\frac{1}{1+a_{n-1}}\\right|\n　\\displaystyle =\\frac{|a_n-a_{n-1}|}{(1+a_n)(1+a_{n-1})}\n　\\displaystyle \\leq\\frac14|a_n-a_{n-1}|\nである．|a_2-a_1|=1/2 であるから，数学的帰納法によって，すべての自然数 n について\n　\\displaystyle |a_{n+1}-a_n|\\leq\\frac12\\left(\\frac14\\right)^{n-1}\nが成り立つ．よって命題 3.4 により，この数列は収束する．",
+      "mathExpressions": [
+        {
+          "start": 21,
+          "end": 22,
+          "tex": "n"
+        },
+        {
+          "start": 28,
+          "end": 36,
+          "tex": "a_n\\geq1"
+        },
+        {
+          "start": 46,
+          "end": 51,
+          "tex": "a_1=1"
+        },
+        {
+          "start": 56,
+          "end": 64,
+          "tex": "a_n\\geq1"
+        },
+        {
+          "start": 69,
+          "end": 79,
+          "tex": "1+a_n\\geq2"
+        },
+        {
+          "start": 86,
+          "end": 95,
+          "tex": "a_{n+1}>1"
+        },
+        {
+          "start": 132,
+          "end": 138,
+          "tex": "n\\geq2"
+        },
+        {
+          "start": 146,
+          "end": 222,
+          "tex": "\\displaystyle |a_{n+1}-a_n|=\\left|\\frac{1}{1+a_n}-\\frac{1}{1+a_{n-1}}\\right|"
+        },
+        {
+          "start": 224,
+          "end": 279,
+          "tex": "\\displaystyle =\\frac{|a_n-a_{n-1}|}{(1+a_n)(1+a_{n-1})}"
+        },
+        {
+          "start": 281,
+          "end": 319,
+          "tex": "\\displaystyle \\leq\\frac14|a_n-a_{n-1}|"
+        },
+        {
+          "start": 324,
+          "end": 337,
+          "tex": "|a_2-a_1|=1/2"
+        },
+        {
+          "start": 363,
+          "end": 364,
+          "tex": "n"
+        },
+        {
+          "start": 371,
+          "end": 435,
+          "tex": "\\displaystyle |a_{n+1}-a_n|\\leq\\frac12\\left(\\frac14\\right)^{n-1}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-recurrence-proof2",
+      "type": "proof",
+      "text": "その極限値を \\alpha とする．a_n\\geq1 であるから \\alpha\\geq1 である．また，漸化式の両辺の極限をとると（\\{a_{n+1}\\} は \\{a_n\\} の部分列である），\n　\\displaystyle \\alpha=1+\\frac{1}{1+\\alpha}\nとなる．これを変形すると \\alpha^2=2 であるから，\\alpha=\\sqrt{2} を得る．さらに，先の誤差評価に C=1/2，r=1/4 を代入することにより，\n　\\displaystyle |\\sqrt{2}-a_n|\\leq\\frac23\\left(\\frac14\\right)^{n-1}\nが得られる．",
+      "mathExpressions": [
+        {
+          "start": 7,
+          "end": 13,
+          "tex": "\\alpha"
+        },
+        {
+          "start": 18,
+          "end": 26,
+          "tex": "a_n\\geq1"
+        },
+        {
+          "start": 33,
+          "end": 44,
+          "tex": "\\alpha\\geq1"
+        },
+        {
+          "start": 66,
+          "end": 77,
+          "tex": "\\{a_{n+1}\\}"
+        },
+        {
+          "start": 80,
+          "end": 87,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 99,
+          "end": 140,
+          "tex": "\\displaystyle \\alpha=1+\\frac{1}{1+\\alpha}"
+        },
+        {
+          "start": 154,
+          "end": 164,
+          "tex": "\\alpha^2=2"
+        },
+        {
+          "start": 171,
+          "end": 186,
+          "tex": "\\alpha=\\sqrt{2}"
+        },
+        {
+          "start": 203,
+          "end": 208,
+          "tex": "C=1/2"
+        },
+        {
+          "start": 209,
+          "end": 214,
+          "tex": "r=1/4"
+        },
+        {
+          "start": 228,
+          "end": 293,
+          "tex": "\\displaystyle |\\sqrt{2}-a_n|\\leq\\frac23\\left(\\frac14\\right)^{n-1}"
+        }
+      ]
+    },
+    {
+      "id": "ch3-recurrence-remark",
+      "type": "paragraph",
+      "text": "この例のように，漸化式から極限値の満たすべき方程式を求めることと，数列が収束することを示すこととは別の問題である．Cauchy の収束判定法は後者を解決する手段を与える．"
+    },
+    {
+      "id": "ch3-outro",
+      "type": "paragraph",
+      "text": "次章では数列 \\{b_n\\} に対して，和 S_n=b_1+\\cdots+b_n からなる数列 \\{S_n\\} の収束を考える．m>n ならば S_m-S_n=b_{n+1}+\\cdots+b_m であるから，Cauchy の収束判定法によれば，無限級数の収束はこの有限個の項の和を評価することによって判定できる．この事実を出発点として，級数の収束に関する理論を展開する．",
+      "mathExpressions": [
+        {
+          "start": 7,
+          "end": 14,
+          "tex": "\\{b_n\\}"
+        },
+        {
+          "start": 22,
+          "end": 40,
+          "tex": "S_n=b_1+\\cdots+b_n"
+        },
+        {
+          "start": 48,
+          "end": 55,
+          "tex": "\\{S_n\\}"
+        },
+        {
+          "start": 64,
+          "end": 67,
+          "tex": "m>n"
+        },
+        {
+          "start": 72,
+          "end": 98,
+          "tex": "S_m-S_n=b_{n+1}+\\cdots+b_m"
+        }
+      ]
     }
   ],
   "deferred": {
@@ -3063,6 +4199,7 @@ window.DRAFT = {
   },
   "editorialNotes": {
     "exercisePolicy": "原則として演習問題は設けず、必要な内容は例・例題として本文に組み込む。",
-    "chapter2": "Gauss記号の存在と一意性、数列・関数の極限の基本性質は第I部で既知とし、第II部で証明する。区間の閉包は有界区間の端点を含める記法を無限区間にも拡張。"
+    "chapter2": "Gauss記号の存在と一意性、数列・関数の極限の基本性質は第I部で既知とし、第II部で証明する。区間の閉包は有界区間の端点を含める記法を無限区間にも拡張。",
+    "chapter3": "部分列、単調部分列、Bolzano–Weierstrassの定理、Cauchyの収束判定法、差の等比的評価による漸化式の収束。単調収束定理と第2章の基本性質を利用し、一般集合論・上限は導入しない。第II部では実数の非自明性 0≠1 を基礎付けの前提として扱う必要を確認する（第I部の表示からはユーザー指示に従い削除）。"
   }
 };
