@@ -1,6 +1,6 @@
 window.DRAFT = {
   "id": "epsilon-delta-intro",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "title": "高校数学からのε-δ入門",
   "blocks": [
     {
@@ -4174,6 +4174,1653 @@ window.DRAFT = {
           "tex": "S_m-S_n=b_{n+1}+\\cdots+b_m"
         }
       ]
+    },
+    {
+      "id": "ch4",
+      "type": "heading",
+      "text": "第4章　級数"
+    },
+    {
+      "id": "ch4-intro",
+      "type": "paragraph",
+      "text": "第3章では，数列の極限値をあらかじめ知らずとも，その数列が収束することを示すことができることを学んだ．本章ではこの結果を無限級数に適用する．また，有限個の数の和に対して成り立つ演算の性質が，無限級数に対しても成り立つか否かを調べる．"
+    },
+    {
+      "id": "ch4-sec1",
+      "type": "subheading",
+      "text": "4.1　級数の収束"
+    },
+    {
+      "id": "ch4-series-def",
+      "type": "definition",
+      "text": "定義（級数）\n実数からなる数列 \\{a_n\\} に対し，各自然数 n について\n　\\displaystyle S_n=\\sum_{k=1}^{n}a_k\nとおく．S_n を第 n 部分和という．数列 \\{S_n\\} が収束するとき，級数 \\displaystyle\\sum_{n=1}^{\\infty}a_n は収束するという．このとき，その極限値を級数の和といい，\n　\\displaystyle\\sum_{n=1}^{\\infty}a_n=\\lim_{n\\to\\infty}S_n\nと書く．数列 \\{S_n\\} が収束しないとき，この級数は発散するという．",
+      "mathExpressions": [
+        {
+          "start": 16,
+          "end": 23,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 33,
+          "end": 34,
+          "tex": "n"
+        },
+        {
+          "start": 41,
+          "end": 76,
+          "tex": "\\displaystyle S_n=\\sum_{k=1}^{n}a_k"
+        },
+        {
+          "start": 81,
+          "end": 84,
+          "tex": "S_n"
+        },
+        {
+          "start": 88,
+          "end": 89,
+          "tex": "n"
+        },
+        {
+          "start": 100,
+          "end": 107,
+          "tex": "\\{S_n\\}"
+        },
+        {
+          "start": 119,
+          "end": 154,
+          "tex": "\\displaystyle\\sum_{n=1}^{\\infty}a_n"
+        },
+        {
+          "start": 185,
+          "end": 241,
+          "tex": "\\displaystyle\\sum_{n=1}^{\\infty}a_n=\\lim_{n\\to\\infty}S_n"
+        },
+        {
+          "start": 249,
+          "end": 256,
+          "tex": "\\{S_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch4-start-index",
+      "type": "paragraph",
+      "text": "なお，添字を 0 から始める級数についても同様に定義する．有限個の項を加えたり除いたりしても級数の収束・発散は変わらないが，収束する場合には，その和は加えたり除いたりした項の和だけ変化する．",
+      "mathExpressions": [
+        {
+          "start": 7,
+          "end": 8,
+          "tex": "0"
+        }
+      ]
+    },
+    {
+      "id": "ch4-geom",
+      "type": "example",
+      "text": "例 4.1（等比級数）\n|r|<1 なる実数 r に対して，\n　\\displaystyle\\sum_{n=0}^{\\infty}r^n=\\frac{1}{1-r}\nである．実際，第 n 項（添字 n の項）までの和は \\displaystyle(1-r^{n+1})/(1-r) であるから，r^{n+1}\\to0 により上の等式が得られる．",
+      "mathExpressions": [
+        {
+          "start": 12,
+          "end": 17,
+          "tex": "|r|<1"
+        },
+        {
+          "start": 23,
+          "end": 24,
+          "tex": "r"
+        },
+        {
+          "start": 32,
+          "end": 81,
+          "tex": "\\displaystyle\\sum_{n=0}^{\\infty}r^n=\\frac{1}{1-r}"
+        },
+        {
+          "start": 91,
+          "end": 92,
+          "tex": "n"
+        },
+        {
+          "start": 98,
+          "end": 99,
+          "tex": "n"
+        },
+        {
+          "start": 109,
+          "end": 139,
+          "tex": "\\displaystyle(1-r^{n+1})/(1-r)"
+        },
+        {
+          "start": 146,
+          "end": 157,
+          "tex": "r^{n+1}\\to0"
+        }
+      ]
+    },
+    {
+      "id": "ch4-cauchy",
+      "type": "theorem",
+      "text": "定理 4.1（級数に対するCauchyの収束判定法）\n級数 \\sum_{n=1}^{\\infty}a_n が収束するための必要十分条件は，任意の正の実数 \\varepsilon に対して，ある自然数 N が存在し，m>n\\geq N なるすべての自然数 m,n に対して\n　\\displaystyle\\left|\\sum_{k=n+1}^{m}a_k\\right|<\\varepsilon\nが成り立つことである．",
+      "mathExpressions": [
+        {
+          "start": 30,
+          "end": 52,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        },
+        {
+          "start": 77,
+          "end": 88,
+          "tex": "\\varepsilon"
+        },
+        {
+          "start": 100,
+          "end": 101,
+          "tex": "N"
+        },
+        {
+          "start": 107,
+          "end": 116,
+          "tex": "m>n\\geq N"
+        },
+        {
+          "start": 127,
+          "end": 130,
+          "tex": "m,n"
+        },
+        {
+          "start": 137,
+          "end": 194,
+          "tex": "\\displaystyle\\left|\\sum_{k=n+1}^{m}a_k\\right|<\\varepsilon"
+        }
+      ]
+    },
+    {
+      "id": "ch4-cauchy-proof",
+      "type": "proof",
+      "text": "証明　m>n ならば \\displaystyle S_m-S_n=\\sum_{k=n+1}^{m}a_k である．したがって定理の条件は，部分和の数列 \\{S_n\\} が Cauchy 列であることにほかならない．定理 3.2 により，これは \\{S_n\\} が収束するための必要十分条件である．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 6,
+          "tex": "m>n"
+        },
+        {
+          "start": 11,
+          "end": 52,
+          "tex": "\\displaystyle S_m-S_n=\\sum_{k=n+1}^{m}a_k"
+        },
+        {
+          "start": 76,
+          "end": 83,
+          "tex": "\\{S_n\\}"
+        },
+        {
+          "start": 122,
+          "end": 129,
+          "tex": "\\{S_n\\}"
+        }
+      ]
+    },
+    {
+      "id": "ch4-term",
+      "type": "theorem",
+      "text": "系 4.1\n級数 \\sum_{n=1}^{\\infty}a_n が収束するならば，\\displaystyle\\lim_{n\\to\\infty}a_n=0 である．",
+      "mathExpressions": [
+        {
+          "start": 9,
+          "end": 31,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        },
+        {
+          "start": 41,
+          "end": 76,
+          "tex": "\\displaystyle\\lim_{n\\to\\infty}a_n=0"
+        }
+      ]
+    },
+    {
+      "id": "ch4-term-proof",
+      "type": "proof",
+      "text": "証明　級数の和を S とすると，\\{S_n\\} と \\{S_{n+1}\\} はともに S に収束する（命題 3.1）．従って a_{n+1}=S_{n+1}-S_n\\to0 である．有限個の項は極限に影響しないから a_n\\to0 である．",
+      "mathExpressions": [
+        {
+          "start": 9,
+          "end": 10,
+          "tex": "S"
+        },
+        {
+          "start": 16,
+          "end": 23,
+          "tex": "\\{S_n\\}"
+        },
+        {
+          "start": 26,
+          "end": 37,
+          "tex": "\\{S_{n+1}\\}"
+        },
+        {
+          "start": 43,
+          "end": 44,
+          "tex": "S"
+        },
+        {
+          "start": 63,
+          "end": 86,
+          "tex": "a_{n+1}=S_{n+1}-S_n\\to0"
+        },
+        {
+          "start": 108,
+          "end": 115,
+          "tex": "a_n\\to0"
+        }
+      ]
+    },
+    {
+      "id": "ch4-harmonic",
+      "type": "example",
+      "text": "例 4.2（調和級数）\n系 4.1 の逆は成り立たない．例えば，1/n\\to0 であるが，級数 \\displaystyle\\sum_{n=1}^{\\infty}\\frac1n は発散する．",
+      "mathExpressions": [
+        {
+          "start": 32,
+          "end": 39,
+          "tex": "1/n\\to0"
+        },
+        {
+          "start": 48,
+          "end": 87,
+          "tex": "\\displaystyle\\sum_{n=1}^{\\infty}\\frac1n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-harmonic-proof",
+      "type": "proof",
+      "text": "実際，任意の自然数 n に対して\n　\\displaystyle\\sum_{k=n+1}^{2n}\\frac1k\\geq n\\cdot\\frac1{2n}=\\frac12\nであるから，\\varepsilon=1/2 とすると定理 4.1 の条件は成り立たない．この級数を調和級数という．",
+      "mathExpressions": [
+        {
+          "start": 10,
+          "end": 11,
+          "tex": "n"
+        },
+        {
+          "start": 18,
+          "end": 84,
+          "tex": "\\displaystyle\\sum_{k=n+1}^{2n}\\frac1k\\geq n\\cdot\\frac1{2n}=\\frac12"
+        },
+        {
+          "start": 91,
+          "end": 106,
+          "tex": "\\varepsilon=1/2"
+        }
+      ]
+    },
+    {
+      "id": "ch4-harmonic-remark",
+      "type": "paragraph",
+      "text": "一般の項が 0 に近づくことは収束の必要条件にすぎない．級数の収束を示すには，無限に多くの項が加えられることによる影響を制御しなければならない．",
+      "mathExpressions": [
+        {
+          "start": 6,
+          "end": 7,
+          "tex": "0"
+        }
+      ]
+    },
+    {
+      "id": "ch4-sec2",
+      "type": "subheading",
+      "text": "4.2　非負項級数"
+    },
+    {
+      "id": "ch4-positive-def",
+      "type": "definition",
+      "text": "定義（非負項級数）\nすべての自然数 n に対して a_n\\geq0 であるとき，級数 \\sum_{n=1}^{\\infty}a_n を非負項級数という．",
+      "mathExpressions": [
+        {
+          "start": 18,
+          "end": 19,
+          "tex": "n"
+        },
+        {
+          "start": 25,
+          "end": 33,
+          "tex": "a_n\\geq0"
+        },
+        {
+          "start": 43,
+          "end": 65,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-positive",
+      "type": "theorem",
+      "text": "命題 4.1\n非負項級数が収束するための必要十分条件は，その部分和の数列が上に有界であることである．"
+    },
+    {
+      "id": "ch4-positive-proof",
+      "type": "proof",
+      "text": "証明　必要性は，収束する数列が有界であることから従う．一方，非負項級数の部分和の数列は S_{n+1}-S_n=a_{n+1}\\geq0 により単調増加である．したがって，それが上に有界であれば単調収束定理によって収束する．",
+      "mathExpressions": [
+        {
+          "start": 44,
+          "end": 68,
+          "tex": "S_{n+1}-S_n=a_{n+1}\\geq0"
+        }
+      ]
+    },
+    {
+      "id": "ch4-comparison",
+      "type": "theorem",
+      "text": "定理 4.2（比較判定法）\n非負項級数 \\sum_{n=1}^{\\infty}a_n，\\sum_{n=1}^{\\infty}b_n に対し，ある自然数 N が存在し，n\\geq N なるすべての自然数 n に対して a_n\\leq b_n が成り立つとする．このとき，\\sum_{n=1}^{\\infty}b_n が収束すれば \\sum_{n=1}^{\\infty}a_n も収束する．",
+      "mathExpressions": [
+        {
+          "start": 20,
+          "end": 42,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        },
+        {
+          "start": 43,
+          "end": 65,
+          "tex": "\\sum_{n=1}^{\\infty}b_n"
+        },
+        {
+          "start": 76,
+          "end": 77,
+          "tex": "N"
+        },
+        {
+          "start": 83,
+          "end": 90,
+          "tex": "n\\geq N"
+        },
+        {
+          "start": 101,
+          "end": 102,
+          "tex": "n"
+        },
+        {
+          "start": 108,
+          "end": 119,
+          "tex": "a_n\\leq b_n"
+        },
+        {
+          "start": 134,
+          "end": 156,
+          "tex": "\\sum_{n=1}^{\\infty}b_n"
+        },
+        {
+          "start": 164,
+          "end": 186,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-comparison-proof",
+      "type": "proof",
+      "text": "証明　有限個の項の有無は級数の収束に影響しないので，最初からすべての自然数 n に対して 0\\leq a_n\\leq b_n が成り立つとしてよい．\\sum_{n=1}^{\\infty}b_n の和を B とすれば，非負性と極限の大小関係により，各自然数 n に対して\n　\\displaystyle 0\\leq\\sum_{k=1}^{n}a_k\\leq\\sum_{k=1}^{n}b_k\\leq B\nである．したがって命題 4.1 によって \\sum_{n=1}^{\\infty}a_n は収束する．",
+      "mathExpressions": [
+        {
+          "start": 38,
+          "end": 39,
+          "tex": "n"
+        },
+        {
+          "start": 45,
+          "end": 62,
+          "tex": "0\\leq a_n\\leq b_n"
+        },
+        {
+          "start": 74,
+          "end": 96,
+          "tex": "\\sum_{n=1}^{\\infty}b_n"
+        },
+        {
+          "start": 101,
+          "end": 102,
+          "tex": "B"
+        },
+        {
+          "start": 128,
+          "end": 129,
+          "tex": "n"
+        },
+        {
+          "start": 136,
+          "end": 199,
+          "tex": "\\displaystyle 0\\leq\\sum_{k=1}^{n}a_k\\leq\\sum_{k=1}^{n}b_k\\leq B"
+        },
+        {
+          "start": 221,
+          "end": 243,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-comparison-remark",
+      "type": "paragraph",
+      "text": "定理 4.2 の対偶をとれば，\\sum a_n が発散するならば \\sum b_n も発散する．このように，収束についてはより大きな非負項級数と比較し，発散についてはより小さな非負項級数と比較すればよい．",
+      "mathExpressions": [
+        {
+          "start": 15,
+          "end": 23,
+          "tex": "\\sum a_n"
+        },
+        {
+          "start": 33,
+          "end": 41,
+          "tex": "\\sum b_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-pseries",
+      "type": "example",
+      "text": "例 4.3\n正の実数 p に対し，級数 \\displaystyle\\sum_{n=1}^{\\infty}\\frac1{n^p} は p>1 のとき収束し，0<p\\leq1 のとき発散する．",
+      "mathExpressions": [
+        {
+          "start": 11,
+          "end": 12,
+          "tex": "p"
+        },
+        {
+          "start": 20,
+          "end": 63,
+          "tex": "\\displaystyle\\sum_{n=1}^{\\infty}\\frac1{n^p}"
+        },
+        {
+          "start": 66,
+          "end": 69,
+          "tex": "p>1"
+        },
+        {
+          "start": 77,
+          "end": 85,
+          "tex": "0<p\\leq1"
+        }
+      ]
+    },
+    {
+      "id": "ch4-pseries-proof",
+      "type": "proof",
+      "text": "p>1 とする．j=0,1,2,\\ldots に対して，2^j\\leq n<2^{j+1} なる自然数 n は 2^j 個あり，それぞれ 1/n^p\\leq2^{-jp} であるから，\n　\\displaystyle\\sum_{n=2^j}^{2^{j+1}-1}\\frac1{n^p}\\leq2^{j(1-p)}\nとなる．よって自然数 m に対して，\n　\\displaystyle\\sum_{n=1}^{2^m-1}\\frac1{n^p}\\leq\\sum_{j=0}^{m-1}(2^{1-p})^j\\leq\\frac1{1-2^{1-p}}\nである．任意の部分和は十分大きな m に対する左辺以下である．従って部分和の数列は上に有界であり，命題 4.1 によって収束する．\n一方，0<p\\leq1 ならば 1/n\\leq1/n^p であるから，調和級数の発散と比較判定法によって発散する．",
+      "mathExpressions": [
+        {
+          "start": 0,
+          "end": 3,
+          "tex": "p>1"
+        },
+        {
+          "start": 8,
+          "end": 22,
+          "tex": "j=0,1,2,\\ldots"
+        },
+        {
+          "start": 28,
+          "end": 45,
+          "tex": "2^j\\leq n<2^{j+1}"
+        },
+        {
+          "start": 52,
+          "end": 53,
+          "tex": "n"
+        },
+        {
+          "start": 56,
+          "end": 59,
+          "tex": "2^j"
+        },
+        {
+          "start": 69,
+          "end": 85,
+          "tex": "1/n^p\\leq2^{-jp}"
+        },
+        {
+          "start": 94,
+          "end": 156,
+          "tex": "\\displaystyle\\sum_{n=2^j}^{2^{j+1}-1}\\frac1{n^p}\\leq2^{j(1-p)}"
+        },
+        {
+          "start": 168,
+          "end": 169,
+          "tex": "m"
+        },
+        {
+          "start": 177,
+          "end": 271,
+          "tex": "\\displaystyle\\sum_{n=1}^{2^m-1}\\frac1{n^p}\\leq\\sum_{j=0}^{m-1}(2^{1-p})^j\\leq\\frac1{1-2^{1-p}}"
+        },
+        {
+          "start": 289,
+          "end": 290,
+          "tex": "m"
+        },
+        {
+          "start": 341,
+          "end": 349,
+          "tex": "0<p\\leq1"
+        },
+        {
+          "start": 354,
+          "end": 366,
+          "tex": "1/n\\leq1/n^p"
+        }
+      ]
+    },
+    {
+      "id": "ch4-sec3",
+      "type": "subheading",
+      "text": "4.3　絶対収束と収束判定法"
+    },
+    {
+      "id": "ch4-abs-def",
+      "type": "definition",
+      "text": "定義（絶対収束）\n級数 \\sum_{n=1}^{\\infty}a_n に対し，非負項級数 \\sum_{n=1}^{\\infty}|a_n| が収束するとき，もとの級数は絶対収束するという．",
+      "mathExpressions": [
+        {
+          "start": 12,
+          "end": 34,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        },
+        {
+          "start": 45,
+          "end": 69,
+          "tex": "\\sum_{n=1}^{\\infty}|a_n|"
+        }
+      ]
+    },
+    {
+      "id": "ch4-abs",
+      "type": "theorem",
+      "text": "定理 4.3\n絶対収束する級数は収束する．"
+    },
+    {
+      "id": "ch4-abs-proof",
+      "type": "proof",
+      "text": "証明　\\sum_{n=1}^{\\infty}|a_n| が収束するとする．任意の正の実数 \\varepsilon に対し，定理 4.1 によって，m>n\\geq N なるすべての自然数 m,n に対して \\sum_{k=n+1}^{m}|a_k|<\\varepsilon が成り立つような自然数 N をとれる．三角不等式により，\n　\\displaystyle\\left|\\sum_{k=n+1}^{m}a_k\\right|\\leq\\sum_{k=n+1}^{m}|a_k|<\\varepsilon\nとなる．従って再び定理 4.1 によって \\sum_{n=1}^{\\infty}a_n は収束する．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 27,
+          "tex": "\\sum_{n=1}^{\\infty}|a_n|"
+        },
+        {
+          "start": 45,
+          "end": 56,
+          "tex": "\\varepsilon"
+        },
+        {
+          "start": 73,
+          "end": 82,
+          "tex": "m>n\\geq N"
+        },
+        {
+          "start": 93,
+          "end": 96,
+          "tex": "m,n"
+        },
+        {
+          "start": 102,
+          "end": 135,
+          "tex": "\\sum_{k=n+1}^{m}|a_k|<\\varepsilon"
+        },
+        {
+          "start": 148,
+          "end": 149,
+          "tex": "N"
+        },
+        {
+          "start": 166,
+          "end": 248,
+          "tex": "\\displaystyle\\left|\\sum_{k=n+1}^{m}a_k\\right|\\leq\\sum_{k=n+1}^{m}|a_k|<\\varepsilon"
+        },
+        {
+          "start": 270,
+          "end": 292,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-abs-bound",
+      "type": "theorem",
+      "text": "系 4.2\n級数 \\sum_{n=1}^{\\infty}a_n が絶対収束するならば，各自然数 n に対して\n　\\displaystyle\\left|\\sum_{k=1}^{\\infty}a_k-\\sum_{k=1}^{n}a_k\\right|\\leq\\sum_{k=n+1}^{\\infty}|a_k|\nが成り立つ．",
+      "mathExpressions": [
+        {
+          "start": 9,
+          "end": 31,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        },
+        {
+          "start": 48,
+          "end": 49,
+          "tex": "n"
+        },
+        {
+          "start": 56,
+          "end": 152,
+          "tex": "\\displaystyle\\left|\\sum_{k=1}^{\\infty}a_k-\\sum_{k=1}^{n}a_k\\right|\\leq\\sum_{k=n+1}^{\\infty}|a_k|"
+        }
+      ]
+    },
+    {
+      "id": "ch4-abs-bound-proof",
+      "type": "proof",
+      "text": "証明　m>n として \\left|\\sum_{k=n+1}^{m}a_k\\right|\\leq\\sum_{k=n+1}^{m}|a_k| において m\\to\\infty とすればよい．絶対値の極限については第3章で用いた不等式 \\bigl||x|-|y|\\bigr|\\leq|x-y| と，はさみうちの原理から従う．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 6,
+          "tex": "m>n"
+        },
+        {
+          "start": 11,
+          "end": 68,
+          "tex": "\\left|\\sum_{k=n+1}^{m}a_k\\right|\\leq\\sum_{k=n+1}^{m}|a_k|"
+        },
+        {
+          "start": 74,
+          "end": 84,
+          "tex": "m\\to\\infty"
+        },
+        {
+          "start": 114,
+          "end": 142,
+          "tex": "\\bigl||x|-|y|\\bigr|\\leq|x-y|"
+        }
+      ]
+    },
+    {
+      "id": "ch4-majorant",
+      "type": "paragraph",
+      "text": "特に，|a_n|\\leq b_n が十分大きいすべての自然数 n について成り立ち，非負項級数 \\sum b_n が収束するならば，比較判定法と定理 4.3 により \\sum a_n は絶対収束する．以後，符号の定まらない級数についても，その絶対値を非負項級数と比較することによって収束を調べることができる．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 16,
+          "tex": "|a_n|\\leq b_n"
+        },
+        {
+          "start": 31,
+          "end": 32,
+          "tex": "n"
+        },
+        {
+          "start": 48,
+          "end": 56,
+          "tex": "\\sum b_n"
+        },
+        {
+          "start": 83,
+          "end": 91,
+          "tex": "\\sum a_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-ratio-intro",
+      "type": "paragraph",
+      "text": "比較判定法において比較の対象として等比級数を選ぶことによって，次の二つの判定法が得られる．これらは後に整級数の収束を調べる際に有用である．"
+    },
+    {
+      "id": "ch4-ratio",
+      "type": "theorem",
+      "text": "定理 4.4（比の判定法）\n実数からなる数列 \\{a_n\\} について，十分大きいすべての自然数 n に対して a_n\\ne0 であるとする．\n　\\displaystyle\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|=r\nが存在するとき，r<1 ならば級数 \\sum a_n は絶対収束し，r>1 ならば発散する．",
+      "mathExpressions": [
+        {
+          "start": 23,
+          "end": 30,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 49,
+          "end": 50,
+          "tex": "n"
+        },
+        {
+          "start": 56,
+          "end": 63,
+          "tex": "a_n\\ne0"
+        },
+        {
+          "start": 73,
+          "end": 137,
+          "tex": "\\displaystyle\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|=r"
+        },
+        {
+          "start": 146,
+          "end": 149,
+          "tex": "r<1"
+        },
+        {
+          "start": 156,
+          "end": 164,
+          "tex": "\\sum a_n"
+        },
+        {
+          "start": 172,
+          "end": 175,
+          "tex": "r>1"
+        }
+      ]
+    },
+    {
+      "id": "ch4-ratio-proof",
+      "type": "proof",
+      "text": "証明　r<1 のとき，r<q<1 なる実数 q をとる．比の極限の定義によって，n\\geq N なるすべての自然数 n に対して a_n\\ne0 および |a_{n+1}/a_n|\\leq q が成り立つような自然数 N が存在する．数学的帰納法により，\n　\\displaystyle |a_{N+k}|\\leq|a_N|q^k\\quad(k=0,1,2,\\ldots)\nである．右辺を一般の項とする等比級数は収束するから，比較判定法により \\sum|a_n| は収束する．\nr>1 のときは，1<q<r として同様に十分大きな N に対して |a_{N+k}|\\geq|a_N|q^k が成り立つ．従って a_n は 0 に収束せず，系 4.1 によって級数は発散する．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 6,
+          "tex": "r<1"
+        },
+        {
+          "start": 11,
+          "end": 16,
+          "tex": "r<q<1"
+        },
+        {
+          "start": 22,
+          "end": 23,
+          "tex": "q"
+        },
+        {
+          "start": 40,
+          "end": 47,
+          "tex": "n\\geq N"
+        },
+        {
+          "start": 58,
+          "end": 59,
+          "tex": "n"
+        },
+        {
+          "start": 65,
+          "end": 72,
+          "tex": "a_n\\ne0"
+        },
+        {
+          "start": 77,
+          "end": 96,
+          "tex": "|a_{n+1}/a_n|\\leq q"
+        },
+        {
+          "start": 109,
+          "end": 110,
+          "tex": "N"
+        },
+        {
+          "start": 129,
+          "end": 185,
+          "tex": "\\displaystyle |a_{N+k}|\\leq|a_N|q^k\\quad(k=0,1,2,\\ldots)"
+        },
+        {
+          "start": 221,
+          "end": 230,
+          "tex": "\\sum|a_n|"
+        },
+        {
+          "start": 238,
+          "end": 241,
+          "tex": "r>1"
+        },
+        {
+          "start": 247,
+          "end": 252,
+          "tex": "1<q<r"
+        },
+        {
+          "start": 265,
+          "end": 266,
+          "tex": "N"
+        },
+        {
+          "start": 272,
+          "end": 293,
+          "tex": "|a_{N+k}|\\geq|a_N|q^k"
+        },
+        {
+          "start": 304,
+          "end": 307,
+          "tex": "a_n"
+        },
+        {
+          "start": 310,
+          "end": 311,
+          "tex": "0"
+        }
+      ]
+    },
+    {
+      "id": "ch4-root",
+      "type": "theorem",
+      "text": "定理 4.5（根の判定法）\n実数からなる数列 \\{a_n\\} について，\n　\\displaystyle\\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}=r\nが存在するとき，r<1 ならば級数 \\sum a_n は絶対収束し，r>1 ならば発散する．",
+      "mathExpressions": [
+        {
+          "start": 23,
+          "end": 30,
+          "tex": "\\{a_n\\}"
+        },
+        {
+          "start": 38,
+          "end": 85,
+          "tex": "\\displaystyle\\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}=r"
+        },
+        {
+          "start": 94,
+          "end": 97,
+          "tex": "r<1"
+        },
+        {
+          "start": 104,
+          "end": 112,
+          "tex": "\\sum a_n"
+        },
+        {
+          "start": 120,
+          "end": 123,
+          "tex": "r>1"
+        }
+      ]
+    },
+    {
+      "id": "ch4-root-proof",
+      "type": "proof",
+      "text": "証明　r<1 のとき，r<q<1 なる実数 q をとれば，十分大きいすべての自然数 n に対して \\sqrt[n]{|a_n|}\\leq q，従って |a_n|\\leq q^n が成り立つ．比較判定法により \\sum|a_n| は収束する．\nr>1 のときは，1<q<r なる q をとれば，十分大きいすべての自然数 n に対して |a_n|\\geq q^n となり，系 4.1 によって級数は発散する．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 6,
+          "tex": "r<1"
+        },
+        {
+          "start": 11,
+          "end": 16,
+          "tex": "r<q<1"
+        },
+        {
+          "start": 22,
+          "end": 23,
+          "tex": "q"
+        },
+        {
+          "start": 42,
+          "end": 43,
+          "tex": "n"
+        },
+        {
+          "start": 49,
+          "end": 70,
+          "tex": "\\sqrt[n]{|a_n|}\\leq q"
+        },
+        {
+          "start": 75,
+          "end": 88,
+          "tex": "|a_n|\\leq q^n"
+        },
+        {
+          "start": 104,
+          "end": 113,
+          "tex": "\\sum|a_n|"
+        },
+        {
+          "start": 121,
+          "end": 124,
+          "tex": "r>1"
+        },
+        {
+          "start": 130,
+          "end": 135,
+          "tex": "1<q<r"
+        },
+        {
+          "start": 139,
+          "end": 140,
+          "tex": "q"
+        },
+        {
+          "start": 159,
+          "end": 160,
+          "tex": "n"
+        },
+        {
+          "start": 166,
+          "end": 179,
+          "tex": "|a_n|\\geq q^n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-tests-boundary",
+      "type": "paragraph",
+      "text": "いずれの判定法においても r=1 の場合には，収束・発散のいずれも起こり得る．例えば，例 4.3 の p=1 の級数は発散し，p=2 の級数は収束するが，両者とも比および根の極限は 1 である（根については n^{1/n}\\to1 という高等学校で学ぶ極限を用いる）．また，各定理の証明で実際に用いたのは比や根の極限そのものではなく，十分大きい添字について成立する等比的な評価である．",
+      "mathExpressions": [
+        {
+          "start": 13,
+          "end": 16,
+          "tex": "r=1"
+        },
+        {
+          "start": 51,
+          "end": 54,
+          "tex": "p=1"
+        },
+        {
+          "start": 63,
+          "end": 66,
+          "tex": "p=2"
+        },
+        {
+          "start": 91,
+          "end": 92,
+          "tex": "1"
+        },
+        {
+          "start": 104,
+          "end": 115,
+          "tex": "n^{1/n}\\to1"
+        }
+      ]
+    },
+    {
+      "id": "ch4-exp-example",
+      "type": "example",
+      "text": "例 4.4\n任意の実数 x に対して，級数\n　\\displaystyle\\sum_{n=0}^{\\infty}\\frac{x^n}{n!}\nは絶対収束する．x=0 の場合は明らかである（第 0 項は 1 とする）．x\\ne0 の場合，\n　\\displaystyle\\left|\\frac{x^{n+1}/(n+1)!}{x^n/n!}\\right|=\\frac{|x|}{n+1}\\to0\nであるから，比の判定法によって絶対収束する．\nこの級数の和が指数関数 e^x に一致することは，収束の証明だけからは分からない．そのことは後に Taylor 級数の理論において明らかにする．",
+      "mathExpressions": [
+        {
+          "start": 12,
+          "end": 13,
+          "tex": "x"
+        },
+        {
+          "start": 23,
+          "end": 69,
+          "tex": "\\displaystyle\\sum_{n=0}^{\\infty}\\frac{x^n}{n!}"
+        },
+        {
+          "start": 78,
+          "end": 81,
+          "tex": "x=0"
+        },
+        {
+          "start": 95,
+          "end": 96,
+          "tex": "0"
+        },
+        {
+          "start": 100,
+          "end": 101,
+          "tex": "1"
+        },
+        {
+          "start": 107,
+          "end": 112,
+          "tex": "x\\ne0"
+        },
+        {
+          "start": 119,
+          "end": 194,
+          "tex": "\\displaystyle\\left|\\frac{x^{n+1}/(n+1)!}{x^n/n!}\\right|=\\frac{|x|}{n+1}\\to0"
+        },
+        {
+          "start": 230,
+          "end": 233,
+          "tex": "e^x"
+        }
+      ]
+    },
+    {
+      "id": "ch4-sec4",
+      "type": "subheading",
+      "text": "4.4　条件収束と級数の項の並べ替え"
+    },
+    {
+      "id": "ch4-conditional-def",
+      "type": "definition",
+      "text": "定義（条件収束）\n級数 \\sum_{n=1}^{\\infty}a_n が収束し，\\sum_{n=1}^{\\infty}|a_n| が発散するとき，もとの級数は条件収束するという．",
+      "mathExpressions": [
+        {
+          "start": 12,
+          "end": 34,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        },
+        {
+          "start": 40,
+          "end": 64,
+          "tex": "\\sum_{n=1}^{\\infty}|a_n|"
+        }
+      ]
+    },
+    {
+      "id": "ch4-alternating",
+      "type": "theorem",
+      "text": "定理 4.6（交代級数の判定法）\n非負の実数からなる単調減少数列 \\{b_n\\} が 0 に収束するならば，級数\n　\\displaystyle\\sum_{n=1}^{\\infty}(-1)^{n-1}b_n\nは収束する．",
+      "mathExpressions": [
+        {
+          "start": 33,
+          "end": 40,
+          "tex": "\\{b_n\\}"
+        },
+        {
+          "start": 43,
+          "end": 44,
+          "tex": "0"
+        },
+        {
+          "start": 58,
+          "end": 103,
+          "tex": "\\displaystyle\\sum_{n=1}^{\\infty}(-1)^{n-1}b_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-alternating-proof",
+      "type": "proof",
+      "text": "証明　部分和を S_n とする．S_{2n+2}-S_{2n}=b_{2n+1}-b_{2n+2}\\geq0 であるから，\\{S_{2n}\\} は単調増加数列である．また，S_{2n+1}-S_{2n-1}=-b_{2n}+b_{2n+1}\\leq0 であるから，\\{S_{2n-1}\\} は単調減少数列である．\n　S_{2n-1}-S_{2n}=b_{2n}\\geq0\nであるから，偶数番目の部分和は S_1 以下であり，奇数番目の部分和は S_2 以上である．従って単調収束定理により，これらはそれぞれある実数に収束する．両者の差 b_{2n} は 0 に収束するから，その極限値は一致する．共通の極限値を S とすれば，偶数番目の部分和も奇数番目の部分和も十分大きな添字について S に任意に近くなるので，\\{S_n\\} は S に収束する．",
+      "mathExpressions": [
+        {
+          "start": 8,
+          "end": 11,
+          "tex": "S_n"
+        },
+        {
+          "start": 16,
+          "end": 54,
+          "tex": "S_{2n+2}-S_{2n}=b_{2n+1}-b_{2n+2}\\geq0"
+        },
+        {
+          "start": 61,
+          "end": 71,
+          "tex": "\\{S_{2n}\\}"
+        },
+        {
+          "start": 86,
+          "end": 125,
+          "tex": "S_{2n+1}-S_{2n-1}=-b_{2n}+b_{2n+1}\\leq0"
+        },
+        {
+          "start": 132,
+          "end": 144,
+          "tex": "\\{S_{2n-1}\\}"
+        },
+        {
+          "start": 158,
+          "end": 185,
+          "tex": "S_{2n-1}-S_{2n}=b_{2n}\\geq0"
+        },
+        {
+          "start": 202,
+          "end": 205,
+          "tex": "S_1"
+        },
+        {
+          "start": 222,
+          "end": 225,
+          "tex": "S_2"
+        },
+        {
+          "start": 268,
+          "end": 274,
+          "tex": "b_{2n}"
+        },
+        {
+          "start": 277,
+          "end": 278,
+          "tex": "0"
+        },
+        {
+          "start": 306,
+          "end": 307,
+          "tex": "S"
+        },
+        {
+          "start": 343,
+          "end": 344,
+          "tex": "S"
+        },
+        {
+          "start": 356,
+          "end": 363,
+          "tex": "\\{S_n\\}"
+        },
+        {
+          "start": 366,
+          "end": 367,
+          "tex": "S"
+        }
+      ]
+    },
+    {
+      "id": "ch4-alternating-err",
+      "type": "paragraph",
+      "text": "さらに，偶数番目の部分和は S 以下，奇数番目の部分和は S 以上である．従って S は S_n と S_{n+1} の間にあり，\n　|S-S_n|\\leq b_{n+1}\nが成り立つ．",
+      "mathExpressions": [
+        {
+          "start": 14,
+          "end": 15,
+          "tex": "S"
+        },
+        {
+          "start": 29,
+          "end": 30,
+          "tex": "S"
+        },
+        {
+          "start": 41,
+          "end": 42,
+          "tex": "S"
+        },
+        {
+          "start": 45,
+          "end": 48,
+          "tex": "S_n"
+        },
+        {
+          "start": 51,
+          "end": 58,
+          "tex": "S_{n+1}"
+        },
+        {
+          "start": 67,
+          "end": 86,
+          "tex": "|S-S_n|\\leq b_{n+1}"
+        }
+      ]
+    },
+    {
+      "id": "ch4-alternating-ex",
+      "type": "example",
+      "text": "例 4.5\n交代調和級数\n　\\displaystyle 1-\\frac12+\\frac13-\\frac14+\\cdots=\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}n\nは定理 4.6 により収束する．一方，その各項の絶対値からなる級数は調和級数であって発散する．従ってこの級数は条件収束する．",
+      "mathExpressions": [
+        {
+          "start": 14,
+          "end": 98,
+          "tex": "\\displaystyle 1-\\frac12+\\frac13-\\frac14+\\cdots=\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-reorder-intro",
+      "type": "paragraph",
+      "text": "有限個の実数の和は，項の順序を変えてもその値が変わらない．無限級数については，この性質は一般には成り立たない．まず，絶対収束する級数については，有限和の場合と同じ性質が成り立つことを示す．"
+    },
+    {
+      "id": "ch4-reorder-def",
+      "type": "definition",
+      "text": "定義（並べ替え）\n自然数列 \\{p_n\\} が，すべての自然数を重複することなく項として含むとする．このとき，級数 \\sum_{n=1}^{\\infty}a_{p_n} を級数 \\sum_{n=1}^{\\infty}a_n の並べ替えという．",
+      "mathExpressions": [
+        {
+          "start": 14,
+          "end": 21,
+          "tex": "\\{p_n\\}"
+        },
+        {
+          "start": 58,
+          "end": 84,
+          "tex": "\\sum_{n=1}^{\\infty}a_{p_n}"
+        },
+        {
+          "start": 89,
+          "end": 111,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-reorder",
+      "type": "theorem",
+      "text": "定理 4.7\n絶対収束する級数の任意の並べ替えは絶対収束し，その和はもとの級数の和に等しい．"
+    },
+    {
+      "id": "ch4-reorder-proof",
+      "type": "proof",
+      "text": "証明　もとの級数の和を S とする．任意の正の実数 \\varepsilon に対し，\\sum_{k=N+1}^{\\infty}|a_k|<\\varepsilon/2 となるような自然数 N をとる．並べ替えの定義により，ある自然数 M が存在し，p_1,\\ldots,p_M の中に 1,\\ldots,N がすべて含まれる．\n従って m\\geq M ならば，\\sum_{j=1}^m a_{p_j} と \\sum_{k=1}^{N}a_k の差は，添字が N より大きい有限個の相異なる項の和である．その絶対値は \\sum_{k=N+1}^{\\infty}|a_k| 以下である．系 4.2 と三角不等式により，\n　\\displaystyle\\left|\\sum_{j=1}^{m}a_{p_j}-S\\right|\n　\\displaystyle\\leq\\left|\\sum_{j=1}^{m}a_{p_j}-\\sum_{k=1}^{N}a_k\\right|+\\left|\\sum_{k=1}^{N}a_k-S\\right|<\\varepsilon\nとなる．従って並べ替えの和は S である．同じ議論を非負項級数 \\sum|a_n| に適用すれば，並べ替えが絶対収束することも分かる．",
+      "mathExpressions": [
+        {
+          "start": 12,
+          "end": 13,
+          "tex": "S"
+        },
+        {
+          "start": 26,
+          "end": 37,
+          "tex": "\\varepsilon"
+        },
+        {
+          "start": 42,
+          "end": 82,
+          "tex": "\\sum_{k=N+1}^{\\infty}|a_k|<\\varepsilon/2"
+        },
+        {
+          "start": 93,
+          "end": 94,
+          "tex": "N"
+        },
+        {
+          "start": 116,
+          "end": 117,
+          "tex": "M"
+        },
+        {
+          "start": 123,
+          "end": 137,
+          "tex": "p_1,\\ldots,p_M"
+        },
+        {
+          "start": 142,
+          "end": 152,
+          "tex": "1,\\ldots,N"
+        },
+        {
+          "start": 167,
+          "end": 174,
+          "tex": "m\\geq M"
+        },
+        {
+          "start": 179,
+          "end": 199,
+          "tex": "\\sum_{j=1}^m a_{p_j}"
+        },
+        {
+          "start": 202,
+          "end": 219,
+          "tex": "\\sum_{k=1}^{N}a_k"
+        },
+        {
+          "start": 228,
+          "end": 229,
+          "tex": "N"
+        },
+        {
+          "start": 257,
+          "end": 283,
+          "tex": "\\sum_{k=N+1}^{\\infty}|a_k|"
+        },
+        {
+          "start": 308,
+          "end": 357,
+          "tex": "\\displaystyle\\left|\\sum_{j=1}^{m}a_{p_j}-S\\right|"
+        },
+        {
+          "start": 359,
+          "end": 473,
+          "tex": "\\displaystyle\\leq\\left|\\sum_{j=1}^{m}a_{p_j}-\\sum_{k=1}^{N}a_k\\right|+\\left|\\sum_{k=1}^{N}a_k-S\\right|<\\varepsilon"
+        },
+        {
+          "start": 489,
+          "end": 490,
+          "tex": "S"
+        },
+        {
+          "start": 506,
+          "end": 515,
+          "tex": "\\sum|a_n|"
+        }
+      ]
+    },
+    {
+      "id": "ch4-reorder-counter",
+      "type": "example",
+      "text": "例 4.6\n交代調和級数の和を S とする．正の項を二つ，負の項を一つという順序で並べ替えた級数\n　\\displaystyle 1+\\frac13-\\frac12+\\frac15+\\frac17-\\frac14+\\cdots\nの和は 3S/2 であり，もとの級数の和とは異なる．",
+      "mathExpressions": [
+        {
+          "start": 16,
+          "end": 17,
+          "tex": "S"
+        },
+        {
+          "start": 50,
+          "end": 112,
+          "tex": "\\displaystyle 1+\\frac13-\\frac12+\\frac15+\\frac17-\\frac14+\\cdots"
+        },
+        {
+          "start": 117,
+          "end": 121,
+          "tex": "3S/2"
+        }
+      ]
+    },
+    {
+      "id": "ch4-reorder-counter-proof",
+      "type": "proof",
+      "text": "実際，もとの級数の部分和を S_n，並べ替えた級数の部分和を T_n とすると，有限和の演算により，\n　\\displaystyle T_{3n}=\\sum_{k=1}^{2n}\\frac1{2k-1}-\\sum_{k=1}^{n}\\frac1{2k}\n　\\displaystyle =S_{4n}+\\sum_{k=n+1}^{2n}\\frac1{2k}\nである．一方，\n　\\displaystyle S_{2n}=\\sum_{k=1}^{2n}\\frac1k-2\\sum_{k=1}^{n}\\frac1{2k}=\\sum_{k=n+1}^{2n}\\frac1k\nであるから，T_{3n}=S_{4n}+S_{2n}/2 となる．命題 3.1 と極限の演算により T_{3n}\\to3S/2 である．\nまた，T_{3n+1}-T_{3n}=1/(4n+1)\\to0，T_{3n+2}-T_{3n}=1/(4n+1)+1/(4n+3)\\to0 であるから，\\{T_n\\} 全体が 3S/2 に収束する．定理 4.6 の証明における偶数番目の部分和の単調性から S\\geq S_2=1/2>0 である．従って 3S/2\\ne S である．",
+      "mathExpressions": [
+        {
+          "start": 14,
+          "end": 17,
+          "tex": "S_n"
+        },
+        {
+          "start": 31,
+          "end": 34,
+          "tex": "T_n"
+        },
+        {
+          "start": 52,
+          "end": 125,
+          "tex": "\\displaystyle T_{3n}=\\sum_{k=1}^{2n}\\frac1{2k-1}-\\sum_{k=1}^{n}\\frac1{2k}"
+        },
+        {
+          "start": 127,
+          "end": 176,
+          "tex": "\\displaystyle =S_{4n}+\\sum_{k=n+1}^{2n}\\frac1{2k}"
+        },
+        {
+          "start": 186,
+          "end": 280,
+          "tex": "\\displaystyle S_{2n}=\\sum_{k=1}^{2n}\\frac1k-2\\sum_{k=1}^{n}\\frac1{2k}=\\sum_{k=n+1}^{2n}\\frac1k"
+        },
+        {
+          "start": 287,
+          "end": 309,
+          "tex": "T_{3n}=S_{4n}+S_{2n}/2"
+        },
+        {
+          "start": 331,
+          "end": 344,
+          "tex": "T_{3n}\\to3S/2"
+        },
+        {
+          "start": 353,
+          "end": 381,
+          "tex": "T_{3n+1}-T_{3n}=1/(4n+1)\\to0"
+        },
+        {
+          "start": 382,
+          "end": 419,
+          "tex": "T_{3n+2}-T_{3n}=1/(4n+1)+1/(4n+3)\\to0"
+        },
+        {
+          "start": 426,
+          "end": 433,
+          "tex": "\\{T_n\\}"
+        },
+        {
+          "start": 438,
+          "end": 442,
+          "tex": "3S/2"
+        },
+        {
+          "start": 478,
+          "end": 493,
+          "tex": "S\\geq S_2=1/2>0"
+        },
+        {
+          "start": 502,
+          "end": 511,
+          "tex": "3S/2\\ne S"
+        }
+      ]
+    },
+    {
+      "id": "ch4-sec5",
+      "type": "subheading",
+      "text": "4.5　級数の演算"
+    },
+    {
+      "id": "ch4-linear",
+      "type": "theorem",
+      "text": "命題 4.2\n収束する二つの級数 \\sum_{n=1}^{\\infty}a_n，\\sum_{n=1}^{\\infty}b_n と任意の実数 \\lambda,\\mu に対して，級数 \\sum_{n=1}^{\\infty}(\\lambda a_n+\\mu b_n) は収束し，\n　\\displaystyle\\sum_{n=1}^{\\infty}(\\lambda a_n+\\mu b_n)=\\lambda\\sum_{n=1}^{\\infty}a_n+\\mu\\sum_{n=1}^{\\infty}b_n\nが成り立つ．",
+      "mathExpressions": [
+        {
+          "start": 17,
+          "end": 39,
+          "tex": "\\sum_{n=1}^{\\infty}a_n"
+        },
+        {
+          "start": 40,
+          "end": 62,
+          "tex": "\\sum_{n=1}^{\\infty}b_n"
+        },
+        {
+          "start": 70,
+          "end": 81,
+          "tex": "\\lambda,\\mu"
+        },
+        {
+          "start": 90,
+          "end": 130,
+          "tex": "\\sum_{n=1}^{\\infty}(\\lambda a_n+\\mu b_n)"
+        },
+        {
+          "start": 138,
+          "end": 247,
+          "tex": "\\displaystyle\\sum_{n=1}^{\\infty}(\\lambda a_n+\\mu b_n)=\\lambda\\sum_{n=1}^{\\infty}a_n+\\mu\\sum_{n=1}^{\\infty}b_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-linear-proof",
+      "type": "proof",
+      "text": "証明　有限和について\n　\\displaystyle\\sum_{k=1}^{n}(\\lambda a_k+\\mu b_k)=\\lambda\\sum_{k=1}^{n}a_k+\\mu\\sum_{k=1}^{n}b_k\nであるから，両辺の極限をとればよい．",
+      "mathExpressions": [
+        {
+          "start": 12,
+          "end": 106,
+          "tex": "\\displaystyle\\sum_{k=1}^{n}(\\lambda a_k+\\mu b_k)=\\lambda\\sum_{k=1}^{n}a_k+\\mu\\sum_{k=1}^{n}b_k"
+        }
+      ]
+    },
+    {
+      "id": "ch4-product-intro",
+      "type": "paragraph",
+      "text": "二つの級数の積については，和の場合ほど単純ではない．後に整級数の積を考えることを見据えて，本節では添字を 0 から始める．有限の多項式の積における同じ次数の項をまとめる操作に倣って，級数の積を次のように定義する．",
+      "mathExpressions": [
+        {
+          "start": 53,
+          "end": 54,
+          "tex": "0"
+        }
+      ]
+    },
+    {
+      "id": "ch4-product-def",
+      "type": "definition",
+      "text": "定義（Cauchy積）\n二つの級数 \\sum_{n=0}^{\\infty}a_n，\\sum_{n=0}^{\\infty}b_n に対し，\n　\\displaystyle c_n=\\sum_{k=0}^{n}a_kb_{n-k}\\quad(n=0,1,2,\\ldots)\nとおく．級数 \\sum_{n=0}^{\\infty}c_n を二つの級数の Cauchy 積という．",
+      "mathExpressions": [
+        {
+          "start": 18,
+          "end": 40,
+          "tex": "\\sum_{n=0}^{\\infty}a_n"
+        },
+        {
+          "start": 41,
+          "end": 63,
+          "tex": "\\sum_{n=0}^{\\infty}b_n"
+        },
+        {
+          "start": 70,
+          "end": 133,
+          "tex": "\\displaystyle c_n=\\sum_{k=0}^{n}a_kb_{n-k}\\quad(n=0,1,2,\\ldots)"
+        },
+        {
+          "start": 141,
+          "end": 163,
+          "tex": "\\sum_{n=0}^{\\infty}c_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-product",
+      "type": "theorem",
+      "text": "定理 4.8（絶対収束する級数のCauchy積）\n二つの級数 \\sum_{n=0}^{\\infty}a_n，\\sum_{n=0}^{\\infty}b_n がともに絶対収束するならば，その Cauchy 積 \\sum_{n=0}^{\\infty}c_n も絶対収束し，\n　\\displaystyle\\sum_{n=0}^{\\infty}c_n=\\left(\\sum_{n=0}^{\\infty}a_n\\right)\\left(\\sum_{n=0}^{\\infty}b_n\\right)\nが成り立つ．",
+      "mathExpressions": [
+        {
+          "start": 31,
+          "end": 53,
+          "tex": "\\sum_{n=0}^{\\infty}a_n"
+        },
+        {
+          "start": 54,
+          "end": 76,
+          "tex": "\\sum_{n=0}^{\\infty}b_n"
+        },
+        {
+          "start": 103,
+          "end": 125,
+          "tex": "\\sum_{n=0}^{\\infty}c_n"
+        },
+        {
+          "start": 135,
+          "end": 241,
+          "tex": "\\displaystyle\\sum_{n=0}^{\\infty}c_n=\\left(\\sum_{n=0}^{\\infty}a_n\\right)\\left(\\sum_{n=0}^{\\infty}b_n\\right)"
+        }
+      ]
+    },
+    {
+      "id": "ch4-product-proof1",
+      "type": "proof",
+      "text": "証明　\\displaystyle P=\\sum_{n=0}^{\\infty}|a_n|,\\quad Q=\\sum_{n=0}^{\\infty}|b_n| とおく．三角不等式により，任意の非負整数 n について，\n　\\displaystyle\\sum_{j=0}^{n}|c_j|\\leq\\sum_{j=0}^{n}\\sum_{k=0}^{j}|a_k||b_{j-k}|\n　\\displaystyle\\leq\\left(\\sum_{k=0}^{n}|a_k|\\right)\\left(\\sum_{\\ell=0}^{n}|b_\\ell|\\right)\\leq PQ\nである．二番目の不等式は，右辺の積を展開すると左辺の二重和に現れるすべての項が含まれ，残りの項も非負であることから従う．従って命題 4.1 により \\sum|c_n| は収束し，定理 4.3 によって \\sum c_n は収束する．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 76,
+          "tex": "\\displaystyle P=\\sum_{n=0}^{\\infty}|a_n|,\\quad Q=\\sum_{n=0}^{\\infty}|b_n|"
+        },
+        {
+          "start": 98,
+          "end": 99,
+          "tex": "n"
+        },
+        {
+          "start": 107,
+          "end": 185,
+          "tex": "\\displaystyle\\sum_{j=0}^{n}|c_j|\\leq\\sum_{j=0}^{n}\\sum_{k=0}^{j}|a_k||b_{j-k}|"
+        },
+        {
+          "start": 187,
+          "end": 281,
+          "tex": "\\displaystyle\\leq\\left(\\sum_{k=0}^{n}|a_k|\\right)\\left(\\sum_{\\ell=0}^{n}|b_\\ell|\\right)\\leq PQ"
+        },
+        {
+          "start": 356,
+          "end": 365,
+          "tex": "\\sum|c_n|"
+        },
+        {
+          "start": 383,
+          "end": 391,
+          "tex": "\\sum c_n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-product-proof2",
+      "type": "proof",
+      "text": "次に，\\displaystyle A_n=\\sum_{k=0}^{n}a_k,\\quad B_n=\\sum_{k=0}^{n}b_k,\\quad C_n=\\sum_{k=0}^{n}c_k とおき，それぞれの極限値を A,B,C とする．A_{2m}B_{2m} を展開すると，そのうち添字の和が 2m 以下である項の和が C_{2m} である．残りの項 a_kb_\\ell は k+\\ell>2m を満たすから，少なくとも一方の添字が m より大きい．よって，\n　\\displaystyle |A_{2m}B_{2m}-C_{2m}|\\leq Q\\sum_{k=m+1}^{2m}|a_k|+P\\sum_{\\ell=m+1}^{2m}|b_\\ell|\nである．右辺は絶対収束の仮定によって m\\to\\infty のとき 0 に収束する．左辺の差の極限は AB-C であるから，はさみうちの原理により AB-C=0 を得る．",
+      "mathExpressions": [
+        {
+          "start": 3,
+          "end": 94,
+          "tex": "\\displaystyle A_n=\\sum_{k=0}^{n}a_k,\\quad B_n=\\sum_{k=0}^{n}b_k,\\quad C_n=\\sum_{k=0}^{n}c_k"
+        },
+        {
+          "start": 109,
+          "end": 114,
+          "tex": "A,B,C"
+        },
+        {
+          "start": 119,
+          "end": 131,
+          "tex": "A_{2m}B_{2m}"
+        },
+        {
+          "start": 149,
+          "end": 151,
+          "tex": "2m"
+        },
+        {
+          "start": 162,
+          "end": 168,
+          "tex": "C_{2m}"
+        },
+        {
+          "start": 178,
+          "end": 187,
+          "tex": "a_kb_\\ell"
+        },
+        {
+          "start": 190,
+          "end": 199,
+          "tex": "k+\\ell>2m"
+        },
+        {
+          "start": 219,
+          "end": 220,
+          "tex": "m"
+        },
+        {
+          "start": 233,
+          "end": 326,
+          "tex": "\\displaystyle |A_{2m}B_{2m}-C_{2m}|\\leq Q\\sum_{k=m+1}^{2m}|a_k|+P\\sum_{\\ell=m+1}^{2m}|b_\\ell|"
+        },
+        {
+          "start": 346,
+          "end": 356,
+          "tex": "m\\to\\infty"
+        },
+        {
+          "start": 361,
+          "end": 362,
+          "tex": "0"
+        },
+        {
+          "start": 378,
+          "end": 382,
+          "tex": "AB-C"
+        },
+        {
+          "start": 401,
+          "end": 407,
+          "tex": "AB-C=0"
+        }
+      ]
+    },
+    {
+      "id": "ch4-product-example",
+      "type": "example",
+      "text": "例 4.7\n|x|<1 のとき，\n　\\displaystyle\\sum_{n=0}^{\\infty}(n+1)x^n=\\frac{1}{(1-x)^2}\nである．実際，等比級数 \\sum_{n=0}^{\\infty}x^n は絶対収束し，その和は 1/(1-x) である．この級数とそれ自身との Cauchy 積の一般の項は\n　\\displaystyle c_n=\\sum_{k=0}^{n}x^kx^{n-k}=(n+1)x^n\nであるから，定理 4.8 によって上の等式を得る．",
+      "mathExpressions": [
+        {
+          "start": 6,
+          "end": 11,
+          "tex": "|x|<1"
+        },
+        {
+          "start": 18,
+          "end": 76,
+          "tex": "\\displaystyle\\sum_{n=0}^{\\infty}(n+1)x^n=\\frac{1}{(1-x)^2}"
+        },
+        {
+          "start": 89,
+          "end": 111,
+          "tex": "\\sum_{n=0}^{\\infty}x^n"
+        },
+        {
+          "start": 124,
+          "end": 131,
+          "tex": "1/(1-x)"
+        },
+        {
+          "start": 164,
+          "end": 215,
+          "tex": "\\displaystyle c_n=\\sum_{k=0}^{n}x^kx^{n-k}=(n+1)x^n"
+        }
+      ]
+    },
+    {
+      "id": "ch4-outro",
+      "type": "paragraph",
+      "text": "本章では，Cauchy の収束判定法および単調収束定理を用いて，級数が収束するための条件を調べた．また，絶対収束する級数については，項の並べ替えや Cauchy 積という演算が正当化されることを示した．次に，級数の一般の項が変数 x を含むとき，その和が定める関数を調べるための準備として，関数の連続性について考える．",
+      "mathExpressions": [
+        {
+          "start": 115,
+          "end": 116,
+          "tex": "x"
+        }
+      ]
     }
   ],
   "deferred": {
@@ -4200,6 +5847,7 @@ window.DRAFT = {
   "editorialNotes": {
     "exercisePolicy": "原則として演習問題は設けず、必要な内容は例・例題として本文に組み込む。",
     "chapter2": "Gauss記号の存在と一意性、数列・関数の極限の基本性質は第I部で既知とし、第II部で証明する。区間の閉包は有界区間の端点を含める記法を無限区間にも拡張。",
-    "chapter3": "部分列、単調部分列、Bolzano–Weierstrassの定理、Cauchyの収束判定法、差の等比的評価による漸化式の収束。単調収束定理と第2章の基本性質を利用し、一般集合論・上限は導入しない。第II部では実数の非自明性 0≠1 を基礎付けの前提として扱う必要を確認する（第I部の表示からはユーザー指示に従い削除）。"
+    "chapter3": "部分列、単調部分列、Bolzano–Weierstrassの定理、Cauchyの収束判定法、差の等比的評価による漸化式の収束。単調収束定理と第2章の基本性質を利用し、一般集合論・上限は導入しない。第II部では実数の非自明性 0≠1 を基礎付けの前提として扱う必要を確認する（第I部の表示からはユーザー指示に従い削除）。",
+    "chapter4": "級数のCauchy判定、非負項級数・比較判定、絶対収束、比・根の判定、交代級数、並べ替え、絶対収束する級数のCauchy積。第8章の整級数を意識し、具体例は指数級数の収束と等比級数の積を含む。Riemannの並べ替え定理、一般のDirichlet・Abel判定、Mertensの定理、上極限は必須とせず保留。第II部で既知として使った等比数列の極限、実数の冪の性質、n^{1/n}→1 等の扱いを確認。"
   }
 };
