@@ -23,3 +23,8 @@
 - Judith V. Grabiner, The Origins of Cauchy's Rigorous Calculus. https://scholarship.claremont.edu/pitzer_facbooks/6/
 - The development of the concept of uniform convergence in Karl Weierstrass’s lectures and publications between 1861 and 1886. https://doi.org/10.1007/s00407-020-00266-9
 歴史的文献は書誌・公開概要を確認した段階であり、全文精読は別途行う。厳密化の歴史を整級数だけに還元せず、数学的な問いを教育的な主軸として用いる。
+
+## 簡潔化方針（2026-12-11追加）
+高校生が全体をざっと読み、学ぶ意義を感じられる短い入門書を目指す。厳密性を下げず、整級数・Taylor級数に必要な数学を選択する。例・例題は必要な場合のみ。高校数学で十分に扱う内容は既知として使い、証明の重複を避ける。
+第I部の章構成案：1 実数の基本性質、2 極限、3 数列の収束、4 級数、5 関数の連続性、6 関数列と関数級数（極限操作の交換を含む）、7 整級数とTaylor級数。章数は暫定であり、必要性に応じて統合する。第II部は第I部の基礎付けに必要な定理を優先し、一般的な微積分学の網羅を目的にしない。
+第4章では根の判定法、一般のp級数、並べ替えを保留。Cauchy積は維持。保留内容はdraft.jsのdeferredに保存。
